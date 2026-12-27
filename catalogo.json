@@ -651,6 +651,13 @@
       "ref": "Ref: Capacitores electrolíticos de 6800uF  / 63V (PCB). Envíos a todo el Ecuador",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/406c934d046a33221fdf897fd3ff271ce862cd53/img/condensadores-electrol%C3%ADticos-6800uf-63v-pcb.png"
+    },
+    {
+      "nombre": "SWITCH  (CAÑA LARGA) de 6 Pines",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Interruptor pulsador de caña larga y 6 pines para montaje en placa (PCB).Ref: Ref9 | Cód: AC/AB-40",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/364e2dde42494eebe27979b42470af817051d378/img/switch-ca%C3%B1a-larga-6-pines.jpg"
     }
   ]
 }
