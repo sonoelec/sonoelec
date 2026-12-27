@@ -686,6 +686,13 @@
       "ref": "Ref: Tipo: Mini interruptor de palanca (Toggle Switch) de 3 posiciones (ON-OFF-ON) y 3:  Ref. 9 | Código: SW223 | Ubicación: Caja 374.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/6c789f93a943c6ab2095be9b34c6ca77e5c58845/img/mini-switch-de-palanca-of-on-3-pinesa-zul-refef-9-cod-sw223.png"
+    },
+    {
+      "nombre": "Mini Switch Basculante Negro 2 Pines 3A/250VAC (1.5cm x 1cm)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Mini interruptor basculante (Rocker Switch) negro, 2 pines.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/c763e9f11586206061fb9ed12b373a987d92b11e/img/mini-switch-basculante-negro-2-pines-3a250vac-1.5cm-x-1cm.png"
     }
   ]
 }
