@@ -633,6 +633,20 @@
       "ref": "Ref: Capacitores electrolíticos de 1000uF en voltajes  35V y 50V.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/c4dea2f9f404c7918b265894d9ffaabd8d844a87/img/condensadores-electrol%C3%ADticos-1000uf35V-50v.jpg"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 1000uF / 100v (PCB)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 1000uF  / 100V (PCB).",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/40b2bd49f3904fadf300888f8b787c84ef7bb6f9/img/condensadores-electrol%C3%ADticos-1000u-100v-pcb.png"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 2200uF / 50v",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 2200uF  / 50V (. Envíos a todo el Ecuador",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a050681dfe679a01ec0bc244979c3c99e7cbd6b2/img/condensadores-electrol%C3%ADticos-2200uf-50v.png"
     }
   ]
 }
