@@ -658,6 +658,20 @@
       "ref": "Ref: Interruptor pulsador de caña larga y 6 pines para montaje en placa (PCB).Ref: Ref9 | Cód: AC/AB-40",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/364e2dde42494eebe27979b42470af817051d378/img/switch-ca%C3%B1a-larga-6-pines.jpg"
+    },
+    {
+      "nombre": "Interruptor Switch 3x2",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Interruptor pulsador PCB en ángulo recto con vástago azul y resorte. Ref 9 | Cód: SW - LLAVE 3X2",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/cc73b864214c8756f13dffd66f788b2f6fcf505e/img/interruptor-switch-3x2.jpg"
+    },
+    {
+      "nombre": "SWITCH TV LG",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Interruptor switch para TV LG. Ref 9 | Cód: SW LG",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/df690cac1974db61bd199b81e3c2b42e09e33432/img/switch-tv-lg.jpg"
     }
   ]
 }
