@@ -728,6 +728,20 @@
       "ref": "Ref: Tipo: Interruptor basculante grande (Rocker Switch) cuerpo negro, tecla roja con indicador O / I y 4 terminales de conexión: Ref. 9 | Código: SW142 | Ubicación: Caja 375",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/d77076986f8dd62c3439d2d481ac21591fefd986/img/switch-grande-basculante-rojo-4-pines-ref-9-c%C3%B3d-sw142.png"
+    },
+    {
+      "nombre": "Switch Grande Basculante Rojo 3 Posiciones Ref 9 (Cód. SW147",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: ​Tipo: Interruptor basculante grande (Rocker Switch) de 3 posiciones (I / O / II), cuerpo negro y tecla roja: Ref. 9 | Código: SW147 | Ubicación: Caja 376.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/44a0eacaffe1e867dc5b030ce2acfd4ee5fb1dbd/img/Switch%20Grande%20basculante-rojo-3-posiciones-ref-9-cod%C3%B3d-sw147.png"
+    },
+    {
+      "nombre": "Switch Grande Basculante Negro Momentáneo 3 Posiciones Ref 9 (Cód. SW148)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante grande momentáneo (retorno al centro), cuerpo y tecla negra con marcas II / O / I.    ​Conexión: 6 terminales tipo pala en dos filas traseras: Ref. 9 | Código: SW148 | Ubicación: Caja 377.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/ae0e12391806661b0a3caed30354bd88a7e5c6cd/img/switch-grande-basculante-negro-moment%C3%A1neo-3-posiciones-ref-9-c%C3%B3d-sw148).png"
     }
   ]
 }
