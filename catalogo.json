@@ -711,9 +711,23 @@
     {
       "nombre": "Switch Mediano Basculante Rojo 3 Pines Ref 9 (Cód. SW122)",
       "categoria": "Interruptores y Switches",
-      "ref": "Ref: Tipo: Interruptor basculante mediano (Rocker Switch) cuerpo negro, tecla roja luminosa y 3 pines:  Ref. 9 | Código: SW122 | Ubicación: Caja 371.",
+      "ref": "Ref: Tipo: Interruptor basculante mediano (Rocker Switch) cuerpo negro, tecla roja luminosa y 3 pines.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a5a8ec6287cb3672c4bcb3c151b36f0b0fa25c49/img/switch-mediano-basculante-rojo-3-nes-ref-9-cod-sw122.png"
+    },
+    {
+      "nombre": "Switch Delgado Basculante Rojo 3 Pines KCD1 Ref 9 (Cód. SW125)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante delgado (Rocker Switch) cuerpo negro, tecla roja con luz e indicador I / O, 3 terminales:   Ref. 9 | Código: SW125 | Ubicación: Caja 370",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a096b741a4c3481c6c57087a5240676e70edde40/img/switch-delgado-basculante-rojo-3-pines-kcd-1-ref-9-c%C3%B3d-sw-125.png"
+    },
+    {
+      "nombre": "Switch Grande Basculante Rojo 4 Pines Ref 9 (Cód. SW142)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante grande (Rocker Switch) cuerpo negro, tecla roja con indicador O / I y 4 terminales de conexión: Ref. 9 | Código: SW142 | Ubicación: Caja 375",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/d77076986f8dd62c3439d2d481ac21591fefd986/img/switch-grande-basculante-rojo-4-pines-ref-9-c%C3%B3d-sw142.png"
     }
   ]
 }
