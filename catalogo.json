@@ -113,6 +113,14 @@
       "carrusel": [],
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500
+    },
+    "Transistores": {
+      "texto": "Transistores",
+      "imagen": "",
+      "visible": true,
+      "carrusel": [],
+      "modoCarrusel": "auto",
+      "intervaloCarrusel": 3500
     }
   },
   "esloganesSeccion": {
@@ -186,6 +194,11 @@
         "Componentes originales DIP de 8 pines (serie 24Cxx, entre otras) para televisores, audio, placas y proyectos. Envíos a todo el Ecuador."
       ],
       "ref": ""
+    },
+    "Transistores": {
+      "titulo": "Transistores",
+      "lineas": [],
+      "ref": ""
     }
   },
   "secciones": [
@@ -235,6 +248,10 @@
     },
     {
       "nombre": "Memorias EEPROM",
+      "fondo": "fondo_sonoelec.jpg"
+    },
+    {
+      "nombre": "Transistores",
       "fondo": "fondo_sonoelec.jpg"
     }
   ],
