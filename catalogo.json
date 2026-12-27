@@ -679,6 +679,13 @@
       "ref": "Ref: Tipo: Mini interruptor de palanca (Toggle Switch) de 2 posiciones (ON-ON) y 3:  Ref. 9 | Código: SW213 | Ubicación: Caja 373.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/5d3ec3f72ea42570fd9576ba2a6ea27a9e4b2839/img/mini-switch-de-palanca-on-on-3-pinesa-zul-refef-9-cod-sw213.png"
+    },
+    {
+      "nombre": "Mini Switch de Palanca ON-OFF-ON 3 Pines Azul Ref 9 (Cód. SW223)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Mini interruptor de palanca (Toggle Switch) de 3 posiciones (ON-OFF-ON) y 3:  Ref. 9 | Código: SW223 | Ubicación: Caja 374.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/6c789f93a943c6ab2095be9b34c6ca77e5c58845/img/mini-switch-de-palanca-of-on-3-pinesa-zul-refef-9-cod-sw223.png"
     }
   ]
 }
