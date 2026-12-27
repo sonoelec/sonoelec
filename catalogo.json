@@ -700,6 +700,20 @@
       "ref": "Ref: Tipo: Interruptor basculante (Rocker Switch) negro de 2 pines con marca I / O:  Ref. 9 | Código: SW103A | Ubicación: Caja 369.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/3963d17142467c239af8195ac40ec0cd7c563e63/img/switch-basculante-negro-2-pines-15x21mm.ef-9-cod-sw-103a.png"
+    },
+    {
+      "nombre": "Switch Basculante Redondo Rojo 3 Pines Ref 9 (Cód. SW133)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante circular (Rocker Switch) cuerpo negro, tecla roja con luz e indicador I / O, 3 pines (uno dorado para iluminación).:  Ref. 9 | Código: SW133 | Ubicación: Caja 368.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/2981a2da58a0b1b42652d9c2b7fd11ccdb2aa6c1/img/switch-basculante-redondo-rojo-3-pines.ref-9-%C3%B3d-sw133.jpg"
+    },
+    {
+      "nombre": "Switch Mediano Basculante Rojo 3 Pines Ref 9 (Cód. SW122)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante mediano (Rocker Switch) cuerpo negro, tecla roja luminosa y 3 pines.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a5a8ec6287cb3672c4bcb3c151b36f0b0fa25c49/img/switch-mediano-basculante-rojo-3-nes-ref-9-cod-sw122.png"
     }
   ]
 }
