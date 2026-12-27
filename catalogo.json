@@ -742,6 +742,34 @@
       "ref": "Ref: Tipo: Interruptor basculante grande momentáneo (retorno al centro), cuerpo y tecla negra con marcas II / O / I.    ​Conexión: 6 terminales tipo pala en dos filas traseras: Ref. 9 | Código: SW148 | Ubicación: Caja 377.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/ae0e12391806661b0a3caed30354bd88a7e5c6cd/img/switch-grande-basculante-negro-moment%C3%A1neo-3-posiciones-ref-9-c%C3%B3d-sw148).png"
+    },
+    {
+      "nombre": "Memoria EEPROM 24C02 DIP-8",
+      "categoria": "Memorias EEPROM",
+      "ref": "Ref: Memoria EEPROM serial I2C de 2 Kbit en encapsulado DIP de 8 pines (ST). Ideal para TV, audio, placas y proyectos. Caja 3 - Ref. 1.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/bde56941fda768af4260bef30920646446d77c19/img/memoria-eeprom-24C02-dip-8.png"
+    },
+    {
+      "nombre": "Memoria EEPROM 24C04 DIP-8",
+      "categoria": "Memorias EEPROM",
+      "ref": "Ref: Memoria EEPROM 24C04 DIP-8 Memoria EEPROM serial I2C de 4 Kbit en encapsulado DIP de 8 pines (Atmel). Ideal para TV, audio, placas y proyectos. Caja 4 - Ref. 1.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a300271d617481bd15bba8a51ffb5ec982466eb9/img/memoria-eeprpm-24C04-dip-8.png"
+    },
+    {
+      "nombre": "Memoria EEPROM 24C08 DIP-8",
+      "categoria": "Memorias EEPROM",
+      "ref": "Ref: Memoria EEPROM serial I2C de 8 Kbit en encapsulado DIP de 8 pines (ST). Ideal para TV, audio, placas y proyectos. Caja 5 - Ref. 1.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/68181323688d4b06c9b65fd79fecb86d0edb1a19/img/memoria-eeprpm-24C08-dip-8.png"
+    },
+    {
+      "nombre": "Memoria EEPROM 24C16 DIP-8",
+      "categoria": "Memorias EEPROM",
+      "ref": "Ref: Memoria EEPROM serial I2C de 16 Kbit en encapsulado DIP de 8 pines (ST). Ideal para TV, audio, placas y proyectos. Caja 6 - Ref. 1.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/8c97ca52fb087a104236bd262fd87e64d596d0b7/img/memoria-eeprpm-24C16dip-8.png"
     }
   ]
 }
