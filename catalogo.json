@@ -647,6 +647,27 @@
       "ref": "Ref: Capacitores electrolíticos de 2200uF  / 50V (. Envíos a todo el Ecuador",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/a050681dfe679a01ec0bc244979c3c99e7cbd6b2/img/condensadores-electrol%C3%ADticos-2200uf-50v.png"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos (220uF / 400v)  (2200uF / 100v) PCB",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: apacitores electrolíticos de 220uF  / 400V (PCB). 2200uF / 100V (PCB) . Envíos a todo el Ecuador",
+      "precio": "Consultar",
+      "imagen": "https://github.com/sonoelec/sonoelec/blob/main/img/condensadores-electrol%C3%ADticos-220uf-400v-2200uf-100v-pcb.png?raw=true"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 4700uF / 100v (PCB)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: apacitores electrolíticos de 4700uF  / 100V (PCB). Envíos a todo el Ecuador",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/e3a6177af1a2c12dd371ea2ff081c6acae70cde8/img/ocndensadores-electrol%C3%ADticos-4700uf-100v-pcb.png"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 6800uF / 63v (PCB)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 6800uF  / 63V (PCB). Envíos a todo el Ecuador",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/406c934d046a33221fdf897fd3ff271ce862cd53/img/condensadores-electrol%C3%ADticos-6800uf-63v-pcb.png"
     }
   ]
 }
