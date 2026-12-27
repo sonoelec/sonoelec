@@ -605,6 +605,34 @@
       "ref": "Ref: Capacitores electrolíticos de 220uF  / 400V (PCB). Envíos a",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/d0aeedf70d48427c828d7daf72fac4cf8e2ece3b/img/condensadores-electrol%C3%ADticos-220uf-400v-pcb.jpg"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 330uF (25V / 50v)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 330uF en voltajes  25V y 50V.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/b6039bea283779d1fa0d91851e56a23540c7a1ca/img/condensadores%20-%20electroliticoos-330uf-25v-50v.jpg"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 330uF / 160v (PCB)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 330uF  / 160V (PCB).",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/9ee16cca713aee5987556f7b9cf492321696fca7/img/condensadores-electrol%C3%ADticos-330uf-160v-PCB.jpg"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 470uF (25V / 50v)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 470uF en voltajes  25V y 50V.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/09274fb7cfa7d32ea6313fbfdceb7d79f8323d73/img/condensadores-electrol%C3%ADticos-470uf-25V-50v.jpg"
+    },
+    {
+      "nombre": "Condensadores Electrolíticos 1000uF (35V / 50v)",
+      "categoria": "Condensadores electrolíticos",
+      "ref": "Ref: Capacitores electrolíticos de 1000uF en voltajes  35V y 50V.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/c4dea2f9f404c7918b265894d9ffaabd8d844a87/img/condensadores-electrol%C3%ADticos-1000uf35V-50v.jpg"
     }
   ]
 }
