@@ -693,6 +693,13 @@
       "ref": "Ref: Tipo: Mini interruptor basculante (Rocker Switch) negro, 2 pines.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/c763e9f11586206061fb9ed12b373a987d92b11e/img/mini-switch-basculante-negro-2-pines-3a250vac-1.5cm-x-1cm.png"
+    },
+    {
+      "nombre": "Switch Basculante Negro 2 Pines 15x21mm Ref 9 (Cód. SW103A)",
+      "categoria": "Interruptores y Switches",
+      "ref": "Ref: Tipo: Interruptor basculante (Rocker Switch) negro de 2 pines con marca I / O:  Ref. 9 | Código: SW103A | Ubicación: Caja 369.",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/3963d17142467c239af8195ac40ec0cd7c563e63/img/switch-basculante-negro-2-pines-15x21mm.ef-9-cod-sw-103a.png"
     }
   ]
 }
