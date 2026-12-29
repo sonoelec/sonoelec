@@ -1415,7 +1415,7 @@ label,
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     };
 
-    window.sonoelecPDF = function() {
+  window.sonoelecPDF = function() {
       var modal = document.getElementById("modalNota");
       var clon = modal ? modal.cloneNode(true) : null;
       if (clon) {
@@ -1424,6 +1424,7 @@ label,
       }
       var cli = (document.getElementById("cliNombre") && document.getElementById("cliNombre").value) || "Cliente";
       var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:Arial,sans-serif;padding:14px;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{padding:6px 4px;border-bottom:1px solid #e2e8f0;text-align:left}</style></head><body>" + (clon ? clon.innerHTML : "") + "</body></html>";
+
       try {
         if (window.AndroidBridge && typeof window.AndroidBridge.imprimirHtml === "function") {
           window.AndroidBridge.imprimirHtml(html, "Nota_Sonoelec_" + cli);
@@ -2122,6 +2123,28 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
           sp.remove();
         }
       });
+
+
+if (window.innerWidth <= 768) {
+      var subirBtn = function() {
+        var b = (typeof btn !== "undefined" && btn) || document.querySelector('[id*="Hablar"], [class*="hablar"]');
+        if (!b) return;
+        b.style.setProperty("position", "fixed", "important");
+        b.style.setProperty("right", "12px", "important");
+        b.style.setProperty("bottom", "92px", "important");
+        b.style.setProperty("top", "auto", "important");
+        b.style.setProperty("transform", "none", "important");
+        b.style.setProperty("z-index", "999", "important");
+      };
+      subirBtn();
+      setTimeout(subirBtn, 300);
+      setTimeout(subirBtn, 1200);
+      window.addEventListener("scroll", subirBtn, { passive: true });
+      window.addEventListener("resize", subirBtn, { passive: true });
+    }
+
+
+
 
 
 
