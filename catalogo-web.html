@@ -1,0 +1,2815 @@
+ <!DOCTYPE html>
+<html lang="es">    
+<head>    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONOELEC — Electrónica y Componentes</title>
+ <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sonoelec/sonoelec/8a32f5c215aaa4e4d52a6c56f225021da197d853/img/logo-sonoelec.png">
+
+  <style>
+    :root {
+      --vino: #7c1125;
+      --vino-osc: #5b0b1a;
+      --vino-card: #6e1223;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --texto: #111827;
+      --muted: #4b5563;
+      --borde: #e5e7eb;
+      --verde: #15803d;
+      --azul: #1e3a8a;
+    }
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texto);
+      padding-bottom: 84px;
+      text-align: left;
+    }
+
+    /* Header vino */
+    header.top-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--vino); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; gap: 10px;
+      width: 100%; overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,.22);
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+      color: #fff; font-size: 20px; font-weight: bold; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      background: #000; border: 2px solid #fff; flex-shrink: 0;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+
+    /* Buscador desplegable */
+    .search-drawer {
+      display: none; background: var(--vino-osc); padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .search-drawer.open { display: block; }
+    .search-drawer input {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 0;
+      font-size: 14px; outline: none; text-align: center;
+    }
+
+    /* Fondo oscuro detrás del menú vertical flotante */
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      z-index: 55;
+    }
+    .menu-backdrop.open { display: block; }
+
+    /* Drawer vertical flotante de categorías en 2 columnas */
+    .menu-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(330px, 88vw);
+      background: var(--vino);
+      color: #fff;
+      padding: 14px 12px 24px;
+      border-right: 2px solid var(--vino-osc);
+      box-shadow: 8px 0 28px rgba(0, 0, 0, .45);
+      overflow-y: auto;
+      z-index: 60;
+    }
+    .menu-drawer.open { display: block; }
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+    }
+    .menu-sub { font-size: 13px; font-weight: 700; color: #fecdd3; margin: 0; flex: 1; text-align: center; }
+    .menu-close {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: 20px; font-weight: bold; cursor: pointer;
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .menu-item {
+      background: var(--vino-card); color: #fff; text-decoration: none;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 10px;
+      padding: 11px 10px; font-size: 13px; font-weight: 700; line-height: 1.25;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; text-align: center;
+    }
+    .menu-item.active, .menu-item:hover {
+      background: #fff; color: var(--vino); border-color: #fff;
+    }
+
+    /* === BANNER CARRUSEL ESTILO APP (ALINEADO A LA IZQUIERDA EN TODAS LAS SECCIONES) === */
+    .hero-banner {
+      position: relative; width: 100%; height: 225px; overflow: hidden;
+      background: #0f172a;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 1;
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      opacity: .92; display: block;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, rgba(15,23,42,.84) 0%, rgba(15,23,42,.45) 55%, rgba(15,23,42,.74) 100%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      position: absolute; top: 12px; left: 48px; transform: none; z-index: 4;
+      background: var(--vino); color: #fff; padding: 5px 14px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,.35);
+      white-space: nowrap;
+    }
+    .hero-caption {
+      position: relative; z-index: 4;
+      height: 100%;
+      width: 100%;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 46px 150px 28px 48px;
+      pointer-events: none;
+      text-align: left;
+    }
+    .hero-title {
+      color: #fff; font-size: 22px; font-weight: 800; line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0,0,0,.95);
+      text-align: left;
+    }
+    .hero-subtitle {
+      margin-top: 6px; color: #f8fafc; font-size: 13px; font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0,0,0,.9);
+      text-align: left;
+    }
+    .hero-slide-img {
+      position: absolute; right: 54px; top: 50%; transform: translateY(-50%);
+      z-index: 3;
+      max-height: 100px; max-width: 24%; object-fit: contain;
+      background: transparent; padding: 0; border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.45);
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+    .hero-banner.hero-fullbleed .hero-caption {
+      padding: 46px 150px 28px 48px;
+    }
+    .hero-banner.hero-fullbleed .hero-slide-img {
+      left: auto; right: 54px; top: 50%; bottom: auto;
+      transform: translateY(-50%);
+      width: auto; height: auto;
+      max-height: 100px; max-width: 24%;
+      object-fit: contain;
+      opacity: 1;
+      box-shadow: 0 8px 20px rgba(0,0,0,.45);
+    }
+    .hero-slide-img.is-fading {
+      opacity: 0 !important;
+    }
+    .hero-arrow {
+      display: none;
+    }
+
+    /* Contenedor principal */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 12px; text-align: left; }
+    .intro-card {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      border: 1px solid var(--borde); margin-bottom: 14px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      text-align: left;
+    }
+    .intro-card h2 { margin: 0 0 8px; color: var(--vino); font-size: 21px; text-align: left; }
+    .intro-card p { margin: 4px 0; color: #1f2937; font-size: 14px; line-height: 1.45; text-align: left; }
+    .intro-ref {
+      margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--vino);
+      width: 100%;
+      color: var(--vino); font-weight: 700; font-size: 13px; text-align: left;
+    }
+    .intro-ref:empty { display: none; }
+
+    .sec-head {
+      display: flex; flex-direction: row; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; border-bottom: 2px solid var(--vino); padding-bottom: 8px;
+      text-align: left;
+    }
+    .sec-head h3 { margin: 0; color: var(--vino); font-size: 18px; text-align: left; }
+    .sec-head span { color: var(--muted); font-size: 13px; font-weight: 700; text-align: right; }
+
+    .actions-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 14px;
+    }
+
+.act-btn img { width: 18px; height: 18px; object-fit: contain; flex: 0 0 18px; border-radius: 4px; }
+
+    .act-btn {
+      border: 0; border-radius: 9px; padding: 10px 8px; color: #fff;
+      font-weight: 700; font-size: 13px; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-align: center;
+    }
+    .act-wa { background: #16a34a; }
+    .act-vino { background: var(--vino); }
+    .act-azul { background: var(--azul); }
+
+    /* Grilla 2 columnas en móvil */
+    .grid-cards {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 759x) {
+      .hero-badge { left: 44px; }
+      .hero-caption,
+      .hero-banner.hero-fullbleed .hero-caption {
+        padding: 44px 110px 26px 44px;
+      }
+    }
+    @media (min-width: 720px) {
+      .grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero-banner { height: 270px; }
+      .hero-slide-img,
+      .hero-banner.hero-fullbleed .hero-slide-img {
+        max-height: 120px; max-width: 20%; right: 64px;
+      }
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--borde); border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.06);
+      text-align: left;
+    }
+    .card img {
+      width: 100%; height: 126px; object-fit: contain;
+      background: #f9fafb; border-radius: 8px; padding: 4px;
+      cursor: pointer;
+    }
+
+    .card .cat { font-size: 11px; font-weight: 800; color: var(--vino); text-transform: uppercase; cursor: pointer; text-align: left; }
+    .card .title { font-size: 14px; font-weight: 800; color: var(--texto); line-height: 1.25; cursor: pointer; text-align: left; }
+    .card .ref { font-size: 12px; color: var(--muted); text-align: left; }
+    .card .pvp { font-size: 15px; font-weight: 800; color: var(--verde); margin-top: auto; text-align: left; }
+    .card .btns { display: flex; gap: 6px; margin-top: 4px; width: 100%; flex-wrap: wrap; }
+    .card .btns a, .card .btns button {
+      flex: 1 1 auto; text-align: center; text-decoration: none; border: 0;
+      border-radius: 7px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-pedir { background: var(--vino); color: #fff; }
+    .btn-nota { background: #e5e7eb; color: #111827; }
+    .btn-datasheet { background: var(--azul); color: #fff; width: 100%; }
+
+    .card .btns a.btn-nota,
+    .card .btns a.btn-wa,
+    .card .btn-nota,
+    .card .btns {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+
+    .card .btns a.btn-pedir {
+      flex: 1 1 auto !important;
+      min-height: 28px !important;
+      height: 28px !important;
+      padding: 2px 10px !important;
+      line-height: 1 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .card .btn-nota,
+    .card .btn-wa {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+
+    .card .btns a.btn-nota:hover,
+    .card .btns a.btn-wa:hover,
+    .card .btn-nota:hover,
+    .card .btn-wa:hover {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .card .btns a.btn-nota img,
+    .card .btns a.btn-wa img,
+    .card .btn-nota img,
+    .card .btn-wa img {
+      width: 38px !important;
+      height: 38px !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      display: block !important;
+      background: transparent !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    /* Centrado limpio en Rastreo */
+    #vistaRastreo,
+    #vistaRastreo .sec-rastreo-head,
+    #sonoelec-rastreo,
+    #sonoelec-rastreo h3,
+    #sonoelec-rastreo p,
+    #salida {
+      text-align: center;
+    }
+    #vistaRastreo .sec-rastreo-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+
+    /* Barra de couriers en Rastreo */
+    .couriers-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; padding: 12px; margin-bottom: 14px;
+      background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;
+    }
+    .courier-pill {
+      padding: 6px 10px; border-radius: 8px; font-weight: 800; font-size: 12px;
+      text-decoration: none; color: #fff;
+    }
+
+    /* Botón flotante Hablar en línea (arrastrable sin trabarse) */
+    .float-chat {
+      position: fixed; right: 12px; bottom: 76px; z-index: 45;
+      background: var(--vino); color: #fff; border: 0;
+      padding: 10px 15px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.3); display: inline-flex; align-items: center; gap: 8px;
+      touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+    }
+    .float-chat.dragging { cursor: grabbing; }
+    .dot-live { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+
+    /* Modal interno Chat en vivo - Sonoelec */
+    .chat-modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, .65);
+      align-items: center; justify-content: center; padding: 12px;
+    }
+    .chat-modal-backdrop.open { display: flex; }
+    .chat-modal-box {
+      width: 100%; max-width: 520px; height: 84vh; max-height: 740px;
+      background: #ffffff; border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 14px 36px rgba(0,0,0,.45);
+    }
+    .chat-modal-head {
+      background: var(--vino); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+    .chat-modal-actions { display: flex; align-items: center; gap: 8px; }
+    .chat-modal-ext {
+      color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; border-radius: 7px;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+    }
+    .chat-modal-close {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28);
+      color: #fff; font-size: 20px; font-weight: bold; cursor: pointer;
+    }
+    .chat-modal-frame {
+      flex: 1; width: 100%; height: 100%; border: 0;
+      background: #ffffff; display: block;
+    }
+
+    /* Modal único Ficha Técnica (visor embebido + respaldo) */
+    .ficha-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 75;
+      background: rgba(15, 23, 42, .82);
+      align-items: center; justify-content: center; padding: 10px 10px 84px;
+      text-align: left;
+    }
+    .ficha-backdrop.open { display: flex; }
+    .ficha-box {
+      width: 100%; max-width: 520px; height: 90vh; max-height: 90vh;
+      background: #182232; color: #f8fafc;
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .ficha-head {
+      background: #0f172a; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.12); flex-shrink: 0;
+    }
+    .ficha-back {
+      background: #334155; color: #fff; border: 0; border-radius: 8px;
+      padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; flex-shrink: 0;
+    }
+    .ficha-archivo {
+      font-size: 13px; color: #cbd5e1; font-weight: 700;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; flex: 1;
+    }
+    .ficha-body {
+      padding: 10px; overflow: hidden; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ficha-frame-wrap {
+      width: 100%; flex: 1; min-height: 0;
+      background: #0f172a; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .ficha-frame {
+      width: 100%; height: 100%; border: 0; display: block; background: #0f172a;
+    }
+    .ficha-gallery-card {
+      background: #0f172a; border-radius: 12px; padding: 12px;
+      text-align: center; border: 1px solid rgba(255,255,255,.1);
+    }
+    .ficha-gallery-title { font-size: 15px; font-weight: 800; margin: 0; }
+    .ficha-gallery-sub { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
+    .ficha-img {
+      width: 100%; max-height: 260px; object-fit: contain;
+      background: #fff; border-radius: 10px; padding: 6px; cursor: pointer;
+    }
+    .ficha-counter {
+      display: inline-block; margin-top: 10px; padding: 5px 12px;
+      border-radius: 999px; background: #334155; font-size: 12px; font-weight: 700;
+    }
+    .ficha-thumbs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .ficha-thumb {
+      width: 100%; height: 62px; object-fit: contain;
+      background: #fff; border-radius: 8px; padding: 4px;
+      border: 2px solid transparent; cursor: pointer;
+    }
+    .ficha-thumb.active { border-color: #4ade80; }
+    .ficha-pdf-card {
+      background: #0f172a; border-radius: 12px; padding: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .ficha-cat {
+      display: inline-block; background: var(--vino); color: #fff;
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 800;
+    }
+    .ficha-nombre { font-size: 20px; font-weight: 800; margin: 8px 0 4px; line-height: 1.25; }
+    .ficha-ref { font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+    .ficha-precio { font-size: 18px; font-weight: 800; color: #4ade80; margin: 10px 0; }
+    .ficha-specs-card h4 { margin: 0 0 8px; font-size: 15px; }
+    .ficha-specs-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .ficha-spec-item {
+      background: #182232; border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px; padding: 11px 12px; font-size: 13px;
+      line-height: 1.45; color: #f8fafc; text-align: left;
+    }
+    .ficha-wa-btn {
+      display: block; width: 100%; margin-top: 14px; padding: 12px 14px;
+      border-radius: 10px; background: #16a34a; color: #fff;
+      font-weight: 800; font-size: 14px; text-align: center; text-decoration: none;
+    }
+    .ficha-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0; }
+
+    /* Barra inferior fija */
+    nav.bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 42;
+      background: #fff; border-top: 1px solid var(--borde);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 6px 4px; box-shadow: 0 -4px 14px rgba(0,0,0,.08);
+    }
+    nav.bottom-nav a, nav.bottom-nav button {
+      background: transparent; border: 0; color: #1f2937; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; font-weight: 700; padding: 4px 2px; cursor: pointer;
+    }
+    nav.bottom-nav span.ico { font-size: 18px; line-height: 1; }
+
+    .card .btns .btn-nota {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border: 1px solid #15803d !important;
+      font-weight: 700;
+    }
+
+    #searchDrawer,
+    .search-drawer {
+      position: fixed !important;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .card .btns a.btn-wa::before,
+    .card .btns a.btn-wa::after,
+    .card .btns a.btn-nota::before,
+    .card .btns a.btn-nota::after,
+    .card .btn-wa::before,
+    .card .btn-wa::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+
+    .card .btns .btn-wa,
+    .card .btns .btn-nota,
+    .card .btns a[href*="wa.me"],
+    .card .btns a[href*="whatsapp"] {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    .tawk-cover {
+      display: none !important;
+    }
+
+
+/* === MULTILÍNEA LIMPIA EN TODAS LAS SECCIONES === */
+section,
+main,
+.seccion,
+.seccion-header,
+.card,
+.tarjeta,
+.banner,
+.hero,
+.rastreo-banner,
+.hero-rastreo {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+section *,
+main * {
+  min-width: 0;
+}
+
+h1, h2, h3, h4,
+p,
+label,
+.titulo,
+.titulo-seccion,
+.subtitulo,
+.badge,
+.chip,
+.etiqueta,
+.badge-envio,
+[class*="titulo"],
+[class*="badge"],
+[class*="tag"],
+[class*="label"] {
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.25;
+}
+
+.row,
+.fila,
+.flex-row,
+.barra,
+.header-seccion,
+[class*="row"],
+[class*="barra"] {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+/* Mantener en 1 línea solo el botón flotante y contadores cortos */
+#btnHablarLinea,
+#txtHablarLinea,
+.tramo-contador {
+  white-space: nowrap !important;
+}
+
+
+/* Separación real en celular entre texto e imagen del banner */
+@media (max-width: 759px) {
+  .hero-banner .hero-caption,
+  .hero-banner.hero-fullbleed .hero-caption {
+    padding: 34px 36% 20px 14px !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
+  .hero-banner .hero-slide-img,
+  .hero-banner.hero-fullbleed .hero-slide-img {
+    max-width: 34% !important;
+    right: 8px !important;
+  }
+
+  .hero-banner .hero-badge {
+    left: 14px !important;
+  }
+}
+
+
+
+    
+  </style>
+</head>
+<body id="top">
+
+  <header class="top-bar">
+    <div class="top-left">
+      <button class="icon-btn" type="button" onclick="toggleMenu()" aria-label="Menú">☰</button>
+      <img class="brand-logo" src="https://raw.githubusercontent.com/sonoelec/sonoelec/8a32f5c215aaa4e4d52a6c56f225021da197d853/img/logo-sonoelec.png" alt="Logo Sonoelec" style="background:#fff;padding:2px;" onerror="this.style.display='none'">
+      <span class="brand-title">SONOELEC</span>
+    </div>
+    <button class="icon-btn" type="button" onclick="toggleSearch()" aria-label="Buscar">🔍</button>
+  </header>
+
+  <div class="search-drawer" id="searchDrawer">
+    <input id="txtBuscar" type="search" placeholder="Buscar producto, módulo, conector o referencia..." oninput="renderGrid()">
+  </div>
+
+  <div class="menu-backdrop" id="menuBackdrop" onclick="cerrarMenu()"></div>
+
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Categorías">
+    <div class="menu-head">
+      <div class="menu-sub">Envíos a todo el Ecuador</div>
+      <button class="menu-close" type="button" onclick="cerrarMenu()" aria-label="Cerrar menú">×</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </aside>
+
+  <section class="hero-banner" id="heroBanner">
+    <img class="hero-bg" id="heroBg" src="https://raw.githubusercontent.com/sonoelec/sonoelec/bef0847ee5a566e56b390e6fd9a0911ff30873a5/img/baner-web.jpg" alt="Banner Sonoelec" onerror="this.style.display='none'">
+    <div class="hero-badge" id="heroBadge">Envíos a todo el Ecuador</div>
+    <div class="hero-caption">
+      <div class="hero-title" id="slideTitle">Electrónica y Componentes</div>
+      <div class="hero-subtitle" id="slideSubtitle"></div>
+    </div>
+    <img class="hero-slide-img" id="slideImg" src="https://raw.githubusercontent.com/sonoelec/sonoelec/af1b27325bbf948499654ee6cc44d06aa3a5c90c/img/logo-web.jpg" alt="Destacado" onerror="this.style.display='none'">
+  </section>
+
+  <main class="wrap" id="vistaCatalogo">
+    <div class="intro-card" id="introCard">
+      <h2 id="introTitulo">Bienvenidos a Sonoelec</h2>
+      <div id="introLineas">
+        <p>Variedad en electrónica y componentes con envíos a todo el Ecuador.</p>
+        <p>Consulta disponibilidad y precios directamente por WhatsApp.</p>
+      </div>
+      <div class="intro-ref" id="introRef">Ref: Variedad en electrónica - Envíos a todo el Ecuador</div>
+    </div>
+
+    <div class="sec-head">
+      <h3 id="tituloSeccion">Página principal</h3>
+      <span id="contadorItems">0 resultados</span>
+    </div>
+
+ <div class="actions-row">
+      <a class="act-btn act-wa" href="https://wa.me/593979917676?text=Hola%20Sonoelec%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener">
+        <img src="https://github.com/sonoelec/sonoelec/blob/main/img/watsap.png?raw=true" alt="WhatsApp" onerror="this.style.display='none'">
+        <span>WhatsApp</span>
+      </a>
+      <a class="act-btn act-vino" id="btnDescargas" href="https://sites.google.com/view/sonoelec" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/sonoelec/sonoelec/7a8ed489820d0fee6c9014d3abe7be22cacde530/img/logo-descargas.png" alt="Descargas" onerror="this.style.display='none'">
+        <span>Descargas</span>
+      </a>
+      <button class="act-btn act-azul" type="button" onclick="compartirPagina()">
+        <img src="https://raw.githubusercontent.com/sonoelec/sonoelec/51d105ab157d0b03bfd22ac7b298e54ef10c4ea6/img/logo-compartir.png" alt="Compartir" onerror="this.style.display='none'">
+        <span>Compartir</span>
+      </button>
+    </div>
+
+
+    <section class="grid-cards" id="gridCards"></section>
+  </main>
+
+  <section class="wrap" id="vistaRastreo" style="display:none;">
+    <div class="sec-rastreo-head">
+      <button type="button" onclick="cerrarRastreo()" style="background:var(--vino);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;">← Volver al catálogo</button>
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">Envíos Ecuador</span>
+    </div>
+
+    <div id="sonoelec-rastreo" style="width:100%;max-width:680px;margin:0 auto;font-family:Arial,sans-serif;color:#1f2937;text-align:center;">
+      <div style="background:#ffffff;border:1px solid #d1d5db;border-radius:14px;padding:20px;box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#fef3c7;border:1px solid #f59e0b;font-size:22px;line-height:1;" aria-hidden="true">📦</span>
+          <h3 style="margin:0;font-size:22px;color:#111827;text-align:center;">Rastreo de Envíos Sonoélec</h3>
+        </div>
+        <p style="margin:0 0 14px 0;font-size:15px;line-height:1.45;color:#4b5563;text-align:center;">
+          Ingresa tu número de cédula o número de guía para consultar tu pedido. Toca la guía en el resultado para copiarla.
+        </p>
+
+        <div class="couriers-bar" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+          <span class="courier-pill" style="background:#15803d;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:10px;"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/4aca7671929ef0f949eeaecb4e2648888fc338ad/img/servi-entrega.png" alt="Servientrega" style="height:28px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;" onerror="this.style.display='none'"></span>
+          <span class="courier-pill" style="background:#dc2626;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:10px;"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/f0c286caf32ae6056bafa8106715a1a7fb11e513/img/urbano.png" alt="Urbano" style="height:28px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;" onerror="this.style.display='none'"></span>
+          <span class="courier-pill" style="background:#eab308;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:10px;"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/b2eb28751f4691928c0e69858a500ba8ade1a1e3/img/laarcourrier.png" alt="Laar Courier" style="height:28px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;" onerror="this.style.display='none'"></span>
+          <span class="courier-pill" style="background:#1d4ed8;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:10px;"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/474b9717acd71704a415d62e0ebdf8fd2dc3a694/img/tramaco.png" alt="Tramaco" style="height:28px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;" onerror="this.style.display='none'"></span>
+          <span class="courier-pill" style="background:#ea580c;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:10px;"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/e0cf45d9723b831d2bc81ba62a62ff5c9deb3741/img/trans-esmeraldas.png" alt="Trans Esmeraldas" style="height:28px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;" onerror="this.style.display='none'"></span>
+        </div>
+
+        <input type="text" id="datoBusqueda" placeholder="Ej: 912345678 o WYB187598699" autocomplete="off"
+          style="width:100%;box-sizing:border-box;padding:14px;font-size:17px;border:1.5px solid #9ca3af;border-radius:10px;margin-bottom:12px;text-align:center;" />
+
+        <button type="button" id="btnBuscar"
+          style="width:100%;padding:15px;font-size:17px;font-weight:bold;color:#ffffff;background:#2563eb;border:none;border-radius:10px;cursor:pointer;">
+          Buscar mi pedido
+        </button>
+
+        <div id="salida" style="margin-top:16px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" class="float-chat" id="btnHablarLinea">
+    <span class="dot-live"></span> Hablar en línea
+  </button>
+
+  <div class="chat-modal-backdrop" id="chatModal" onclick="if(event.target===this)cerrarChatModal()">
+    <div class="chat-modal-box">
+      <div class="chat-modal-head">
+        <span>Chat en vivo - Sonoelec</span>
+        <div class="chat-modal-actions">
+          <a class="chat-modal-ext" id="chatExtLink" href="https://tawk.to/chat/6b0dde367a11e467e28edce9/1k8n2o1v6?layout=modern" target="_blank" rel="noopener">Abrir</a>
+          <button class="chat-modal-close" type="button" onclick="cerrarChatModal()" aria-label="Cerrar chat">×</button>
+        </div>
+      </div>
+      <iframe class="chat-modal-frame" id="chatFrame" src="" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+
+  <div class="ficha-backdrop" id="fichaModal" onclick="if(event.target===this)cerrarFichaModal()">
+    <div class="ficha-box">
+      <div class="ficha-head">
+        <button class="ficha-back" type="button" onclick="cerrarFichaModal()">← Volver</button>
+        <span class="ficha-archivo" id="fichaArchivo">GitHub: ficha.json</span>
+      </div>
+      <div class="ficha-body">
+        <div class="ficha-frame-wrap" id="fichaFrameWrap">
+          <iframe class="ficha-frame" id="fichaFrame" src="" title="Ficha del producto"></iframe>
+        </div>
+        <div class="ficha-actions">
+          <a class="act-btn act-wa" id="fichaWaSec" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="act-btn act-vino" type="button" onclick="cerrarFichaModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-modal-backdrop" id="pvpCatalogoModal" onclick="if(event.target===this)cerrarPvpCatalogoModal()">
+    <div class="chat-modal-box">
+      <div class="chat-modal-head">
+        <span>Catálogo / Factura — Sonoelec</span>
+        <div class="chat-modal-actions">
+          <a class="chat-modal-ext" id="pvpModalExt" href="catalogo.html" target="_blank" rel="noopener">Abrir</a>
+          <button class="chat-modal-close" type="button" onclick="cerrarPvpCatalogoModal()" aria-label="Cerrar">×</button>
+        </div>
+      </div>
+      <iframe class="chat-modal-frame" id="pvpModalFrame" src="" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+
+  <div id="modalNota" style="display:none;position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.72);padding:12px;overflow-y:auto;">
+  <div id="hojaVenta" style="max-width:640px;margin:8px auto;background:#fff;color:#111827;padding:16px;border-radius:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7a1324;padding-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="consultas_pvp.png" alt="SONOELEC" onerror="this.style.display='none'" style="width:36px;height:36px;object-fit:contain;border-radius:8px;background:#fdf6f7;padding:2px;">
+        <div>
+          <h3 style="margin:0;color:#7a1324;">SONOELEC — Nota de Venta</h3>
+          <small id="fechaNota"></small>
+        </div>
+      </div>
+      <button type="button" onclick="cerrarNotaPVP()" style="background:#e5e7eb;color:#111827;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;">
+      <input id="cliNombre" type="text" placeholder="Cliente / Ciudad" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+      <input id="envioCosto" type="number" step="0.01" min="0" value="0" placeholder="Envío $" oninput="renderNotaPVP()" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;">
+      <colgroup>
+        <col style="width:48%;">
+        <col style="width:10%;">
+        <col style="width:16%;">
+        <col style="width:16%;">
+        <col style="width:10%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th align="left" style="padding:6px 4px;border-bottom:1px solid #cbd5e1;">Producto</th>
+          <th align="center" style="padding:6px 2px;border-bottom:1px solid #cbd5e1;">Cant</th>
+          <th align="right" style="padding:6px 4px;border-bottom:1px solid #cbd5e1;">PVP</th>
+          <th align="right" style="padding:6px 4px;border-bottom:1px solid #cbd5e1;">Sub</th>
+          <th align="center" style="padding:6px 2px;border-bottom:1px solid #cbd5e1;"></th>
+        </tr>
+      </thead>
+      <tbody id="tbodyNota"></tbody>
+    </table>
+
+    <div style="margin-top:12px;text-align:right;line-height:1.8;">
+      <div>Subtotal: <strong id="lblSub">$0.00</strong></div>
+      <div>Envío: <strong id="lblEnv">No incluido</strong></div>
+      <div style="font-size:18px;color:#7a1324;">Total: <strong id="lblTot">$0.00</strong></div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" onclick="enviarWhatsAppNotaPVP()" style="background:#16a34a;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;">WhatsApp</button>
+      <button type="button" onclick="sonoelecPDF()" style="background:#7a1324;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;">PDF</button>
+      <button type="button" onclick="limpiarNotaPVP()" style="background:#e5e7eb;color:#111827;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;">Vaciar</button>
+      <button type="button" onclick="confirmarVentaNota()" style="background:#0f172a;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;">Confirmar venta</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <nav class="bottom-nav">
+    <button type="button" onclick="toggleMenu()"><span class="ico">⊞</span>Categorías</button>
+    <button type="button" onclick="abrirRastreo()"><span class="ico">📦</span>Envíos</button>
+    <button type="button" onclick="cerrarVistaEtiqueta(); cerrarRastreo(); seleccionarSeccion('Consulta PVP'); window.scrollTo({top:0,behavior:'smooth'});"><span class="ico"><img src="https://raw.githubusercontent.com/sonoelec/sonoelec/db0e712d8bc83768e847f316563259925dfa6989/img/consulta-pvp.png" alt="Consulta PVP" width="20" height="20" style="object-fit:contain;vertical-align:middle;"></span>Consulta PVP</button>
+    <button type="button" onclick="abrirVistaEtiqueta()"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>Etiqueta de envío</button>
+    <button type="button" onclick="cerrarVistaEtiqueta(); cerrarRastreo(); seleccionarSeccion('Página principal');"><span class="ico">🏠</span>Inicio</button>
+  </nav>
+
+  <style>
+    .pvp-nativo-wrap {
+      grid-column: 1 / -1;
+      width: 100%;
+      box-sizing: border-box;
+      background: #fdf6f7;
+      border: 1px solid #e6cfd4;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+      box-shadow: 0 3px 10px rgba(88, 13, 26, 0.08);
+      color: #18181b;
+    }
+    .pvp-nativo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f5e6e9;
+      border: 1px solid #dfc2c8;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .pvp-nativo-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #580d1a;
+    }
+    .pvp-nativo-title img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #dfc2c8;
+      padding: 2px;
+    }
+    .pvp-nativo-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pvp-nativo-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .pvp-nativo-btn.volver { background: #fff; color: #580d1a; border: 1px solid #d4b4bb; }
+    .pvp-nativo-btn.cat    { background: #7a1324; }
+    .pvp-nativo-btn.wa     { background: #16a34a; }
+    .pvp-nativo-barra {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pvp-nativo-nota {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #dfc2c8;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #580d1a;
+    }
+    .pvp-nativo-buscar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pvp-nativo-input {
+      flex: 1 1 190px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #d4b4bb;
+      background: #fff;
+      color: #18181b;
+      font-size: 14px;
+      outline: none;
+    }
+    .pvp-nativo-input:focus { border-color: #7a1324; }
+    .pvp-nativo-estado { font-size: 12.5px; color: #6b4c52; font-weight: 600; margin-bottom: 8px; }
+    .pvp-nativo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pvp-nativo-card {
+      background: #fff;
+      border: 1px solid #e6cfd4;
+      border-radius: 11px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pvp-nativo-card-title { font-size: 13px; font-weight: 700; color: #18181b; word-break: break-word; }
+    .pvp-nativo-card-meta  { font-size: 11.5px; color: #71717a; line-height: 1.4; }
+    .pvp-nativo-card-pvp   { font-size: 15px; font-weight: 800; color: #16a34a; }
+  </style>
+
+  <script>
+    var WA = "593979917676";
+    var URL_CHAT_TAWK = "https://tawk.to/chat/6b0dde367a11e467e28edce9/1k8n2o1v6?layout=modern";
+    var BASE_RAW = "https://raw.githubusercontent.com/sonoelec/sonoelec/main/";
+    var BANER_URL = "https://raw.githubusercontent.com/sonoelec/sonoelec/bef0847ee5a566e56b390e6fd9a0911ff30873a5/img/baner-web.jpg";
+    var LOGO_URL = "https://raw.githubusercontent.com/sonoelec/sonoelec/8a32f5c215aaa4e4d52a6c56f225021da197d853/img/logo-sonoelec.png";
+
+    var ENVIOS_IMG = "https://i.postimg.cc/hGdWY0sT/envios.png";
+    var URL_JSON = "https://raw.githubusercontent.com/sonoelec/sonoelec/main/catalogo.json";
+    var URL_DATASHEET = "https://sonoelec.github.io/sonoelec/ficha-web.html";
+    var URL_FICHA_WEB = "https://sonoelec.github.io/sonoelec/ficha-web.html";
+
+    var URL_PVP_WEB = "consulta-pvp-sonoelec.html";
+    var URL_CATALOGO_FACTURA = "catalogo.html";
+    var API_PVP_SONOELEC = "https://script.google.com/macros/s/AKfycbzFOpHdeGpxQo9QBJ2zn6tTXhYHOn0y0Swd4vCEwqsanlXSD06_VNbOPPgOhY5Xn5r4yg/exec";
+    var DESP_PVP_SONOELEC = "https://sonoelec.github.io/sonoelec/despacho.html";
+    var SHEET_ID_PVP = "1h6Y-8HxyN0qDROjNiSvNYbhRBtMzRFFsZelyYbVgRAE";
+    var HOJA_PVP = "Inventario Privado";
+    var STORAGE_KEY = "sonoelec_catalogo_json_v1";
+    var NOTA_STORAGE_KEY = "sonoelec_nota";
+    var seccionActual = "Página principal";
+    var vistaRastreoActiva = false;
+    var slideIdx = 0;
+    var _PVP_REQ_ID = 0;
+    window.CATALOGO_DATA = null;
+
+    var SECCIONES = [
+      "Página principal",
+      "Recién llegados",
+      "Consulta PVP",
+      "Rastreo de Envíos",
+      "Conectores USB para placas",
+      "Condensadores electrolíticos",
+      "Condensadores axiales",
+      "Interruptores y Switches",
+      "Módulos de fuente universal LCD",
+      "Potenciometro de Volumen",
+      "Tarjetas amplificadas",
+      "Módulos amplificados mp3",
+      "Memorias EEPROM"
+    ];
+
+    var IMG_CONSULTA_PVP = "https://github.com/sonoelec/sonoelec/blob/main/img/consulta-pvp.png?raw=true";
+    var SECCION_PVP_CONFIG = {
+      titulo: "Consulta PVP",
+      subtitulo: "Consultar precios y nota",
+      img: IMG_CONSULTA_PVP,
+      abrir: function () {
+        if (typeof abrirConsultaPVP === "function") {
+          abrirConsultaPVP();
+        } else if (typeof URL_PVP_WEB !== "undefined" && URL_PVP_WEB) {
+          window.location.href = URL_PVP_WEB;
+        }
+      }
+    };
+
+    (function () {
+      var URL_PVP = "https://github.com/sonoelec/sonoelec/blob/main/img/consulta-pvp.png?raw=true";
+
+      function abrirSeccionPVPInterna(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+        if (typeof cerrarVistaEtiqueta === "function") cerrarVistaEtiqueta();
+        if (typeof cerrarRastreo === "function") cerrarRastreo();
+        if (typeof seleccionarSeccion === "function") {
+          seleccionarSeccion("Consulta PVP");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function ponerPVP() {
+        if (document.getElementById("tarjeta-pvp-lado")) return;
+        var nodos = document.querySelectorAll("div, a, li, article, span, h2, h3, h4");
+        var recien = null;
+        for (var i = 0; i < nodos.length; i++) {
+          var el = nodos[i];
+          if (el.children.length <= 6 && (el.textContent || "").indexOf("Recién llegados") !== -1 && el.querySelector("img")) {
+            recien = el;
+            break;
+          }
+        }
+        if (!recien || !recien.parentElement) return;
+        var card = recien.cloneNode(true);
+        card.id = "tarjeta-pvp-lado";
+        card.removeAttribute("onclick");
+        var img = card.querySelector("img");
+        if (img) {
+          img.src = URL_PVP;
+          img.alt = "Consulta PVP";
+          img.onerror = function () { this.style.display = "none"; };
+        }
+        card.innerHTML = card.innerHTML
+          .replace(/Recién llegados/g, "Consulta PVP")
+          .replace(/Ver productos de esta sección/g, "Consultar precios y nota")
+          .replace(/onclick="[^"]*"/gi, "");
+        card.querySelectorAll("a, button").forEach(function (btn) {
+          btn.removeAttribute("onclick");
+          btn.removeAttribute("href");
+          btn.addEventListener("click", abrirSeccionPVPInterna, true);
+        });
+        card.addEventListener("click", abrirSeccionPVPInterna, true);
+        recien.parentElement.insertBefore(card, recien.nextSibling);
+      }
+
+      new MutationObserver(ponerPVP).observe(document.body || document.documentElement, { childList: true, subtree: true });
+      setTimeout(ponerPVP, 300);
+      setTimeout(ponerPVP, 1200);
+    })();
+
+    var SLIDES = [
+      { titulo: "Electrónica y Componentes", subtitulo: "", img: BANER_URL, fullbleed: false },
+      { titulo: "Envíos a todo el Ecuador", subtitulo: "", img: LOGO_URL, fullbleed: false },
+      { titulo: "Módulos amplificados mp3", subtitulo: "", img: BANER_URL, fullbleed: false }
+    ];
+
+    var ITEMS = [];
+    var NOTA_PVP_WEB = [];
+    try {
+      NOTA_PVP_WEB = JSON.parse(localStorage.getItem(NOTA_STORAGE_KEY) || "[]");
+      if (!Array.isArray(NOTA_PVP_WEB)) NOTA_PVP_WEB = [];
+    } catch (_) { NOTA_PVP_WEB = []; }
+    window.notaPVP = NOTA_PVP_WEB;
+
+    var _FICHA_FOTOS = [];
+    var _FICHA_IDX = 0;
+    var _FICHA_ARCHIVO_ACTIVO = "";
+
+    function norm(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function slugify(s) {
+      return norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function limpiarRef(ref) {
+      return String(ref || "").replace(/^\s*ref\s*:\s*/i, "").trim();
+    }
+
+    function limpiarCelda(v) {
+      return v == null ? "" : String(v).trim();
+    }
+
+    function resolverImg(ruta) {
+      var r = String(ruta || "").trim();
+      if (!r) return LOGO_URL;
+      if (/^https?:\/\//i.test(r)) {
+        r = r.replace(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/?#]+)(\?.*)?$/i, "https://raw.githubusercontent.com/$1/$2");
+        return r;
+      }
+      r = r.replace(/^\.?\//, "");
+      if (r.indexOf("img/") === 0) return BASE_RAW + r;
+      return BASE_RAW + "img/" + r;
+    }
+
+    function guardarSeccionParaVolver(sec) {
+      var valor = String(sec || seccionActual || "Página principal");
+      try {
+        sessionStorage.setItem("sonoelec_volver_cat", valor);
+        localStorage.setItem("sonoelec_ultima_seccion", valor);
+      } catch (_) {}
+    }
+
+    function obtenerIdFichaWeb(it) {
+      var rawFicha = String((it && it.ficha) || "").trim();
+      if (rawFicha) {
+        return slugify(rawFicha.replace(/\.json$/i, "").split("/").pop());
+      }
+      return slugify((it && (it.id || it.nombre || it.ref)) || "");
+    }
+
+    function irAFichaWeb(idx) {
+      var it = window._GRID_ITEMS && window._GRID_ITEMS[idx];
+      if (!it) return;
+      guardarSeccionParaVolver(it.cat || seccionActual);
+
+      var idFicha = obtenerIdFichaWeb(it);
+      var urlFicha = URL_FICHA_WEB + (idFicha ? ("?id=" + encodeURIComponent(idFicha)) : "");
+      var refLimpia = limpiarRef(it.ref);
+      var msg = encodeURIComponent("Hola Sonoelec, consulto ficha técnica de: " + it.nombre + (refLimpia ? (" (" + refLimpia + ")") : ""));
+      var waUrl = "https://wa.me/" + WA + "?text=" + msg;
+
+      var waSec = document.getElementById("fichaWaSec");
+      if (waSec) waSec.href = waUrl;
+
+      var arch = document.getElementById("fichaArchivo");
+      if (arch) arch.textContent = "GitHub: " + (idFicha ? (idFicha + ".json") : URL_FICHA_WEB);
+
+      var frame = document.getElementById("fichaFrame");
+      if (frame) frame.src = urlFicha;
+
+      var modal = document.getElementById("fichaModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function buscarPorClaveNormalizada(mapa, clave) {
+      if (!mapa || typeof mapa !== "object") return null;
+      if (Object.prototype.hasOwnProperty.call(mapa, clave) && mapa[clave]) return mapa[clave];
+      var target = norm(clave);
+      for (var k in mapa) {
+        if (Object.prototype.hasOwnProperty.call(mapa, k) && norm(k) === target) {
+          return mapa[k];
+        }
+      }
+      return null;
+    }
+
+    function actualizarIntroSeccion(sec, data) {
+      var card = document.getElementById("introCard") || document.querySelector(".intro-card");
+      var h2 = document.getElementById("introTitulo");
+      var lineasBox = document.getElementById("introLineas");
+      var refEl = document.getElementById("introRef");
+      if (!card || !h2 || !lineasBox || !refEl) return;
+
+      var cfgData = data || window.CATALOGO_DATA || {};
+      var secNombre = String(sec || seccionActual || "Página principal");
+      var esPrincipal = norm(secNombre) === "pagina principal";
+      var mapaEsloganes = cfgData.esloganesSeccion || cfgData.esloganes || {};
+      var eslogan = buscarPorClaveNormalizada(mapaEsloganes, secNombre);
+
+      var titulo = "";
+      var lineas = [];
+      var ref = "";
+
+      if (eslogan && typeof eslogan === "object") {
+        titulo = eslogan.titulo || eslogan.texto || secNombre;
+        if (Array.isArray(eslogan.lineas)) {
+          lineas = eslogan.lineas.filter(function(l) { return String(l || "").trim() !== ""; });
+        } else if (eslogan.descripcion || eslogan.subtitulo) {
+          lineas = [eslogan.descripcion || eslogan.subtitulo];
+        }
+        ref = eslogan.ref || "";
+      } else if (esPrincipal) {
+        titulo = cfgData.tituloBienvenida || "Bienvenidos a Sonoelec";
+        if (Array.isArray(cfgData.lineasBienvenida) && cfgData.lineasBienvenida.length) {
+          lineas = cfgData.lineasBienvenida;
+        } else {
+          lineas = [
+            "Variedad en electrónica y componentes con envíos a todo el Ecuador.",
+            "Consulta disponibilidad y precios directamente por WhatsApp."
+          ];
+        }
+        ref = cfgData.refBienvenida || "Ref: Variedad en electrónica - Envíos a todo el Ecuador";
+      } else {
+        titulo = secNombre;
+        lineas = ["Consulta disponibilidad y precios directamente por WhatsApp."];
+        ref = "";
+      }
+
+      h2.textContent = titulo;
+      if (lineas.length) {
+        lineasBox.innerHTML = lineas.map(function(l) {
+          var p = document.createElement("p");
+          p.textContent = String(l);
+          return p.outerHTML;
+        }).join("");
+      } else {
+        lineasBox.innerHTML = "";
+      }
+      refEl.textContent = String(ref || "");
+    }
+
+    function cerrarFichaModal() {
+      _FICHA_ARCHIVO_ACTIVO = "";
+      var frame = document.getElementById("fichaFrame");
+      if (frame) frame.src = "about:blank";
+      var m = document.getElementById("fichaModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function abrirFichaProducto(idx) {
+      irAFichaWeb(idx);
+    }
+
+    function esSeccionPVP(sec) {
+      return norm(sec || seccionActual).indexOf("consulta pvp") !== -1;
+    }
+
+    function abrirPvpCatalogoModal(urlDestino) {
+      var modal = document.getElementById("pvpCatalogoModal");
+      var frame = document.getElementById("pvpModalFrame");
+      var ext = document.getElementById("pvpModalExt");
+      var url = urlDestino || ((window.CATALOGO_DATA && window.CATALOGO_DATA.urlCatalogoFactura) || URL_CATALOGO_FACTURA);
+      if (ext) ext.href = url;
+      if (frame) frame.src = url;
+      if (modal) modal.classList.add("open");
+    }
+
+    function cerrarPvpCatalogoModal() {
+      var modal = document.getElementById("pvpCatalogoModal");
+      var frame = document.getElementById("pvpModalFrame");
+      if (modal) modal.classList.remove("open");
+      if (frame) frame.src = "about:blank";
+    }
+
+    function guardarNotaPvpWeb() {
+      window.notaPVP = NOTA_PVP_WEB;
+      try { localStorage.setItem(NOTA_STORAGE_KEY, JSON.stringify(NOTA_PVP_WEB)); } catch (_) {}
+      var total = NOTA_PVP_WEB.reduce(function(a, b) { return a + (Number(b && b.cant) || 1); }, 0);
+      var lbl = document.getElementById("pvpNotaCount");
+      if (lbl) lbl.textContent = "Nota: " + total + " items";
+    }
+
+    window.agregarNotaPVP = function(item) {
+      item = item || {};
+      var ref = String(item.ref || item.codigo || "").trim();
+      var prod = String(item.prod || item.producto || item.nombre || ref || "Item").trim();
+      var pvp = Number(String(item.pvp || item.precio || 0).replace(/[^0-9.,]/g, "").replace(",", ".")) || 0;
+      var cant = Number(item.cant || item.cantidad || 1) || 1;
+      var caja = String(item.caja || "").trim();
+      var refCaja = String(item.refCaja || item.ref_caja || caja || "").trim();
+      var ubicacion = String(item.ubicacion || item.ubi || "").trim();
+
+      var idx = NOTA_PVP_WEB.findIndex(function(x) {
+        return (ref && String(x.ref || "").toUpperCase() === ref.toUpperCase()) ||
+          (!ref && String(x.nombre || "").toUpperCase() === prod.toUpperCase());
+      });
+      if (idx >= 0) {
+        NOTA_PVP_WEB[idx].cant = (Number(NOTA_PVP_WEB[idx].cant) || 1) + cant;
+        if (pvp > 0) NOTA_PVP_WEB[idx].pvp = pvp;
+      } else {
+        NOTA_PVP_WEB.push({ nombre: prod, prod: prod, ref: ref, pvp: pvp, cant: cant, caja: caja, refCaja: refCaja, ubicacion: ubicacion });
+      }
+      guardarNotaPvpWeb();
+      renderNotaPVP();
+    };
+
+    window.cambiarCantNotaPVP = function(idx, delta) {
+      if (!Array.isArray(NOTA_PVP_WEB)) return;
+      var item = NOTA_PVP_WEB[idx];
+      if (!item) return;
+
+      var actual = Number(item.cant) || 1;
+      var nueva = actual + Number(delta || 0);
+
+      if (nueva <= 0) {
+        NOTA_PVP_WEB.splice(idx, 1);
+      } else {
+        item.cant = nueva;
+      }
+
+      guardarNotaPvpWeb();
+      renderNotaPVP();
+    };
+
+    window.agregarIndiceNotaPVP = function(idx) {
+      var lista = window._PVP_RESULTADOS || [];
+      var it = lista[idx];
+      if (!it) return;
+      window.agregarNotaPVP({
+        ref: it.codigo || it.ref || "",
+        prod: it.nombre || it.ref || it.codigo || "Item",
+        pvp: it.pvp || 0,
+        cant: 1,
+        caja: it.caja || "",
+        refCaja: it.caja || "",
+        ubicacion: it.ubicacion || ""
+      });
+    };
+
+    window.renderNotaPVP = function() {
+      var tb = document.getElementById("tbodyNota");
+      var sub = 0;
+      if (tb) {
+        tb.innerHTML = NOTA_PVP_WEB.map(function(it, i) {
+          var cant = Number(it.cant || 1) || 1;
+          var pvp = Number(it.pvp || 0) || 0;
+          var s = cant * pvp;
+          var nom = String(it.nombre || it.prod || it.ref || "Item").trim();
+          var ref = String(it.ref || "").trim();
+          sub += s;
+          return '<tr>' +
+            '<td style="padding:6px 4px;border-bottom:1px solid #e2e8f0;word-break:break-word;"><div style="font-weight:700;">' + nom + '</div>' + (ref ? '<div style="font-size:11px;color:#64748b;">Ref: ' + ref + '</div>' : '') + '</td>' +
+            '<td style="padding:6px 2px;border-bottom:1px solid #e2e8f0;text-align:center;white-space:nowrap;">' +
+              '<button type="button" onclick="cambiarCantNotaPVP(' + i + ',-1)" style="padding:1px 6px;cursor:pointer;">-</button> ' +
+              '<span style="margin:0 4px;font-weight:700;">' + cant + '</span> ' +
+              '<button type="button" onclick="cambiarCantNotaPVP(' + i + ',1)" style="padding:1px 6px;cursor:pointer;">+</button>' +
+            '</td>' +
+            '<td style="padding:6px 4px;border-bottom:1px solid #e2e8f0;text-align:right;">$' + pvp.toFixed(2) + '</td>' +
+            '<td style="padding:6px 4px;border-bottom:1px solid #e2e8f0;text-align:right;">$' + s.toFixed(2) + '</td>' +
+            '<td style="padding:6px 2px;border-bottom:1px solid #e2e8f0;text-align:center;"><button type="button" onclick="borrarItemNotaPVP(' + i + ')">🗑️</button></td>' +
+          '</tr>';
+        }).join("");
+      }
+      var envEl = document.getElementById("envioCosto");
+      var env = envEl ? (Number(envEl.value) || 0) : 0;
+      var sEl = document.getElementById("lblSub");
+      var eEl = document.getElementById("lblEnv");
+      var tEl = document.getElementById("lblTot");
+      var fEl = document.getElementById("fechaNota");
+      if (sEl) sEl.textContent = "$" + sub.toFixed(2);
+      if (eEl) eEl.textContent = env > 0 ? ("$" + env.toFixed(2)) : "No incluido";
+      if (tEl) tEl.textContent = "$" + (sub + env).toFixed(2);
+      if (fEl) fEl.textContent = new Date().toLocaleDateString("es-EC");
+    };
+
+    window.abrirNotaPVP = function() {
+      guardarNotaPvpWeb();
+      renderNotaPVP();
+      var m = document.getElementById("modalNota");
+      if (m) m.style.display = "flex";
+    };
+
+    window.cerrarNotaPVP = function() {
+      var m = document.getElementById("modalNota");
+      if (m) m.style.display = "none";
+    };
+
+    window.borrarItemNotaPVP = function(idx) {
+      NOTA_PVP_WEB.splice(idx, 1);
+      guardarNotaPvpWeb();
+      renderNotaPVP();
+    };
+
+    window.limpiarNotaPVP = function() {
+      NOTA_PVP_WEB = [];
+      guardarNotaPvpWeb();
+      renderNotaPVP();
+    };
+
+    window.enviarWhatsAppNotaPVP = function() {
+      if (!NOTA_PVP_WEB.length) return;
+      var cliEl = document.getElementById("cliNombre");
+      var envEl = document.getElementById("envioCosto");
+      var cli = (cliEl && cliEl.value ? cliEl.value : "Cliente").trim();
+      var env = envEl ? (Number(envEl.value) || 0) : 0;
+      var sub = 0;
+      var filas = NOTA_PVP_WEB.map(function(it) {
+        var cant = Number(it.cant || 1) || 1;
+        var pvp = Number(it.pvp || 0) || 0;
+        var s = cant * pvp;
+        var nom = String(it.nombre || it.prod || it.ref || "Item").trim();
+        var ref = String(it.ref || "").trim();
+        sub += s;
+        return { cant: cant, pvp: pvp, s: s, nom: nom, ref: ref };
+      });
+      var tot = sub + env;
+      var lineas = filas.map(function(f) {
+        return "- " + f.nom + " x" + f.cant + " ($" + f.s.toFixed(2) + ")" + (f.ref ? "\n  Ref: " + f.ref : "");
+      });
+      var despUrl = "";
+      try {
+        var u = new URL(DESP_PVP_SONOELEC);
+        u.searchParams.set("cli", cli);
+        u.searchParams.set("tot", tot.toFixed(2));
+        if (env > 0) u.searchParams.set("env", env.toFixed(2));
+        u.searchParams.set("items", filas.map(function(f) { return (f.ref || "ITEM").replace(/[:|,]/g, " ") + ":" + f.cant + ":" + f.pvp.toFixed(2); }).join(","));
+        u.searchParams.set("names", filas.map(function(f) { return f.nom.replace(/\|/g, " "); }).join("|"));
+        despUrl = "\nDespacho: " + u.toString();
+      } catch (_) {}
+      var msg = "NOTA SONOELEC - " + cli + "\n" + lineas.join("\n") + "\nTotal: $" + tot.toFixed(2) + despUrl;
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    };
+
+    window.sonoelecPDF = function() {
+      var modal = document.getElementById("modalNota");
+      var clon = modal ? modal.cloneNode(true) : null;
+      if (clon) {
+        clon.style.display = "block";
+        clon.querySelectorAll("button, .no-print").forEach(function(el) { el.remove(); });
+      }
+      var cli = (document.getElementById("cliNombre") && document.getElementById("cliNombre").value) || "Cliente";
+      var html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font-family:Arial,sans-serif;padding:14px;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{padding:6px 4px;border-bottom:1px solid #e2e8f0;text-align:left}</style></head><body>" + (clon ? clon.innerHTML : "") + "</body></html>";
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.imprimirHtml === "function") {
+          window.AndroidBridge.imprimirHtml(html, "Nota_Sonoelec_" + cli);
+          return;
+        }
+      } catch (_) {}
+      window.print();
+    };
+
+    function enviarEnlaceFacturaPVP() {
+      var urlCat = (window.CATALOGO_DATA && window.CATALOGO_DATA.urlCatalogoFactura) || URL_CATALOGO_FACTURA;
+      var enlace = new URL(urlCat, window.location.href).href;
+      var texto = "";
+      if (NOTA_PVP_WEB.length) {
+        var total = 0;
+        var lineas = NOTA_PVP_WEB.map(function(x) {
+          var sub = (Number(x.pvp) || 0) * (Number(x.cant) || 1);
+          total += sub;
+          return "• " + x.cant + "x " + x.nombre + (x.ref ? " (" + x.ref + ")" : "") + " - $" + sub.toFixed(2);
+        });
+        texto = "Hola Sonoelec, nota/factura:\n" + lineas.join("\n") + "\nTotal: $" + total.toFixed(2) + "\nEnlace: " + enlace;
+      } else {
+        texto = "Hola Sonoelec, aquí tienes el enlace de catálogo/factura: " + enlace;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(enlace).catch(function(){});
+      }
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    }
+
+    async function confirmarVentaNota() {
+      if (!Array.isArray(NOTA_PVP_WEB) || !NOTA_PVP_WEB.length) {
+        alert("Agrega al menos un producto a la nota.");
+        return;
+      }
+
+      const cliente = (
+        document.getElementById("notaCliente")?.value ||
+        document.getElementById("clienteNota")?.value ||
+        document.getElementById("cliNombre")?.value ||
+        ""
+      ).trim();
+
+      const ciudad = (
+        document.getElementById("notaCiudad")?.value ||
+        document.getElementById("ciudadNota")?.value ||
+        ""
+      ).trim();
+
+      const items = NOTA_PVP_WEB.map(function (x) {
+        const cant = Number(x.cant) || 1;
+        const pvp  = Number(x.pvp) || 0;
+        return {
+          codigo: String(x.codigo || x.cod || x.ref || "").trim(),
+          nombre: String(x.nombre || x.prod || x.ref || "").trim(),
+          cantidad: cant,
+          subtotal: Number((cant * pvp).toFixed(2))
+        };
+      });
+
+      const total = items.reduce(function (acc, it) {
+        return acc + it.subtotal;
+      }, 0);
+
+      const ok = confirm("¿Confirmar venta para " + (cliente || "cliente") + " por $" + total.toFixed(2) + "?");
+      if (!ok) return;
+
+      await guardarVentaDesdeNota({
+        fecha: new Date().toISOString().slice(0, 10),
+        orden: "WEB-" + Date.now(),
+        cliente: cliente,
+        ciudad: ciudad,
+        total: Number(total.toFixed(2)),
+        items: items
+      });
+    }
+
+    function normalizarFilaSheet(c) {
+      var codigo = limpiarCelda(c[0] && c[0].v);
+      var ref = limpiarCelda(c[1] && c[1].v);
+      var caja = limpiarCelda(c[2] && c[2].v);
+      var ubicacion = limpiarCelda(c[3] && c[3].v);
+      var nombre = limpiarCelda(c[4] && c[4].v);
+      var cat = limpiarCelda(c[5] && c[5].v);
+      var stock = limpiarCelda(c[6] && c[6].v);
+      var costo = limpiarCelda(c[8] && c[8].v);
+      var pvpNum = parseFloat(String(costo || "").replace(/[^0-9.,]/g, "").replace(",", "."));
+      return {
+        codigo: codigo,
+        ref: ref,
+        caja: caja,
+        ubicacion: ubicacion,
+        nombre: nombre || ref || codigo || "Producto",
+        cat: cat,
+        stock: stock,
+        pvp: isNaN(pvpNum) ? 0 : pvpNum,
+        nota: "",
+        img: LOGO_URL
+      };
+    }
+
+    function pintarTarjetasPvp(hallados, textoEstado) {
+      var est = document.getElementById("pvpNativoEstado");
+      var res = document.getElementById("pvpNativoGrid");
+      if (!res) return;
+
+      window._PVP_RESULTADOS = hallados;
+      if (est) est.textContent = textoEstado;
+
+      if (!hallados.length) {
+        res.innerHTML = '<div class="pvp-nativo-card" style="grid-column:1/-1;text-align:center;">Sin coincidencias.</div>';
+        return;
+      }
+
+      res.innerHTML = hallados.map(function(it, i) {
+        var tienePvp = Number(it.pvp) > 0;
+        var precioTxt = tienePvp ? ("$" + Number(it.pvp).toFixed(2).replace(/\.00$/, "")) : "$0.00";
+        var refTxt = it.ref || "-";
+        var codTxt = it.codigo || "-";
+        var msgWa = encodeURIComponent(
+          "Hola Sonoelec, consulto: " + it.nombre +
+          (refTxt !== "-" ? (" (Ref: " + refTxt + ")") : "") +
+          (codTxt !== "-" ? (" [Código: " + codTxt + "]") : "") +
+          (tienePvp ? (" - " + precioTxt) : "")
+        );
+        return (
+          '<div class="pvp-nativo-card">' +
+            '<img src="' + (it.img || LOGO_URL) + '" alt="' + it.nombre.replace(/"/g, "&quot;") + '" ' +
+              'style="width:100%;height:115px;object-fit:contain;background:#fff;border:1px solid #ece3e6;border-radius:8px;padding:4px;" ' +
+              'onerror="this.onerror=null;this.src=\'' + LOGO_URL + '\';">' +
+            '<div class="pvp-nativo-card-title">' + it.nombre + '</div>' +
+            '<div class="pvp-nativo-card-pvp" style="color:#16a34a;font-size:15px;">' + precioTxt + '</div>' +
+            '<div class="pvp-nativo-card-meta" style="line-height:1.45;">' +
+              '<div>Ref: ' + refTxt + '</div>' +
+              '<div>Ref. Caja: ' + (it.caja || "-") + '</div>' +
+              '<div>Ubicación: ' + (it.ubicacion || "-") + '</div>' +
+              '<div>Código: ' + codTxt + '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">' +
+              '<button type="button" class="pvp-nativo-btn cat" style="background:#2563eb;" onclick="agregarIndiceNotaPVP(' + i + ')">+ Agregar a Nota</button>' +
+              '<a class="pvp-nativo-btn wa" style="text-align:center;text-decoration:none;" href="https://wa.me/' + WA + '?text=' + msgWa + '" target="_blank" rel="noopener">WhatsApp</a>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function buscarPvpGvizRespaldo(rawQ, q, reqId) {
+      var est = document.getElementById("pvpNativoEstado");
+      var res = document.getElementById("pvpNativoGrid");
+      var anterior = document.getElementById("script-pvp-gviz");
+      if (anterior) anterior.remove();
+
+      window.sonoelecPvpSheetCallback = function(resp) {
+        if (reqId !== _PVP_REQ_ID) return;
+        if (!resp || resp.status === "error" || !resp.table || !resp.table.rows) {
+          window._PVP_RESULTADOS = [];
+          if (est) est.textContent = "No se pudo leer la hoja de inventario.";
+          if (res) res.innerHTML = '<div class="pvp-nativo-card" style="grid-column:1/-1;text-align:center;">Revisa permisos de lectura de la hoja.</div>';
+          return;
+        }
+     var hallados = [];
+        var rows = resp.table.rows;
+        for (var i = 0; i < rows.length; i++) {
+          var it = normalizarFilaSheet(rows[i].c || []);
+          if (!it.nombre && !it.codigo && !it.ref) continue;
+          if (norm(it.codigo) === "codigo" && norm(it.nombre) === "producto") continue;
+          if (norm(it.nombre + " " + it.ref + " " + it.codigo + " " + it.caja + " " + it.ubicacion).indexOf(q) !== -1) {
+            hallados.push(it);
+          }
+        }
+        pintarTarjetasPvp(hallados, "Resultados: " + hallados.length);
+      };
+
+      var s = document.createElement("script");
+      s.id = "script-pvp-gviz";
+      s.src =
+        "https://docs.google.com/spreadsheets/d/" + SHEET_ID_PVP +
+        "/gviz/tq?sheet=" + encodeURIComponent(HOJA_PVP) +
+        "&tqx=responseHandler:sonoelecPvpSheetCallback&_ts=" + Date.now();
+      s.onerror = function() {
+        if (reqId !== _PVP_REQ_ID) return;
+        window._PVP_RESULTADOS = [];
+        if (est) est.textContent = "Error de conexión al consultar la hoja.";
+        if (res) res.innerHTML = '<div class="pvp-nativo-card" style="grid-column:1/-1;text-align:center;">Error al consultar "' + rawQ + '".</div>';
+      };
+      document.body.appendChild(s);
+    }
+
+    function buscarPvpNativo() {
+      var inp = document.getElementById("pvpNativoInput");
+      var est = document.getElementById("pvpNativoEstado");
+      var res = document.getElementById("pvpNativoGrid");
+      if (!inp || !res) return;
+
+      var rawQ = inp.value.trim();
+      var q = norm(rawQ);
+      if (!q) {
+        window._PVP_RESULTADOS = [];
+        if (est) est.textContent = "Escribe nombre, referencia, caja o ubicación.";
+        res.innerHTML = "";
+        return;
+      }
+
+      var reqId = ++_PVP_REQ_ID;
+      if (est) est.textContent = 'Buscando "' + rawQ + '"...';
+
+      fetch(API_PVP_SONOELEC + "?q=" + encodeURIComponent(rawQ), { cache: "no-store" })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (reqId !== _PVP_REQ_ID) return;
+          var arr = (d && Array.isArray(d.items)) ? d.items : [];
+          var hallados = arr.map(function(it) {
+            var pvpNum = parseFloat(String(it.pvp || 0).replace(/[^0-9.,]/g, "").replace(",", "."));
+            return {
+              codigo: limpiarCelda(it.codigo || it.referencia),
+              ref: limpiarCelda(it.referencia || it.codigo),
+              caja: limpiarCelda(it.caja || it.refCaja || it.ref_caja),
+              ubicacion: limpiarCelda(it.ubicacion || it.ubi),
+              nombre: limpiarCelda(it.producto || it.referencia || it.codigo || "Producto"),
+              pvp: isNaN(pvpNum) ? 0 : pvpNum,
+              img: limpiarCelda(it.imagen || it.img || it.foto) || LOGO_URL
+            };
+          });
+          pintarTarjetasPvp(hallados, "Resultados: " + hallados.length);
+        })
+        .catch(function() {
+          if (reqId !== _PVP_REQ_ID) return;
+          buscarPvpGvizRespaldo(rawQ, q, reqId);
+        });
+    }
+
+    function limpiarPvpNativo() {
+      var inp = document.getElementById("pvpNativoInput");
+      var est = document.getElementById("pvpNativoEstado");
+      var res = document.getElementById("pvpNativoGrid");
+      _PVP_REQ_ID++;
+      window._PVP_RESULTADOS = [];
+      if (inp) inp.value = "";
+      if (est) est.textContent = "Listo";
+      if (res) res.innerHTML = "";
+    }
+
+    function renderCajaPVPEmbed() {
+      var urlCat = (window.CATALOGO_DATA && window.CATALOGO_DATA.urlCatalogoFactura) || URL_CATALOGO_FACTURA;
+      var total = NOTA_PVP_WEB.reduce(function(a, b) { return a + (Number(b && b.cant) || 1); }, 0);
+      return (
+        '<section class="pvp-nativo-wrap">' +
+          '<div class="pvp-nativo-head">' +
+            '<div class="pvp-nativo-title">' +
+              '<img src="https://raw.githubusercontent.com/sonoelec/sonoelec/db0e712d8bc83768e847f316563259925dfa6989/img/consulta-pvp.png" alt="Consultas PVP" onerror="this.onerror=null;this.src=\'' + LOGO_URL + '\';">' +
+            '</div>' +
+            '<div class="pvp-nativo-btns">' +
+                                '<button type="button" class="pvp-nativo-btn volver" onclick="cerrarRastreo(); seleccionarSeccion(\'Página principal\');">← Volver</button>' +
+                                '<button type="button" class="pvp-nativo-btn cat" onclick="abrirPvpCatalogoModal(\'' + urlCat.replace(/'/g, "\\'") + '\')">Catálogo</button>' +
+                                 '<button type="button" class="pvp-nativo-btn wa" onclick="enviarEnlaceFacturaPVP()">Factura / Enlace</button>' +
+                                 '<button type="button" class="pvp-nativo-btn" onclick="confirmarVentaNota()">Confirmar venta</button>' +
+
+
+
+
+                        '</div>' +
+          '</div>' +
+          '<div class="pvp-nativo-barra">' +
+            '<div class="pvp-nativo-nota">' +
+              '<span id="pvpNotaCount">Nota: ' + total + ' items</span>' +
+              '<button type="button" class="pvp-nativo-btn wa" onclick="abrirNotaPVP()">Ver Nota</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pvp-nativo-buscar">' +
+            '<input id="pvpNativoInput" class="pvp-nativo-input" type="text" placeholder="Nombre, referencia, caja o ubicación..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();buscarPvpNativo();}">' +
+            '<button type="button" class="pvp-nativo-btn cat" onclick="buscarPvpNativo()">Buscar</button>' +
+            '<button type="button" class="pvp-nativo-btn volver" onclick="limpiarPvpNativo()">Limpiar</button>' +
+          '</div>' +
+          '<div id="pvpNativoEstado" class="pvp-nativo-estado">Listo</div>' +
+          '<div id="pvpNativoGrid" class="pvp-nativo-grid"></div>' +
+        '</section>'
+      );
+    }
+
+    function cerrarMenu() {
+      document.getElementById("menuDrawer").classList.remove("open");
+      document.getElementById("menuBackdrop").classList.remove("open");
+    }
+
+    function toggleMenu() {
+      document.getElementById("searchDrawer").classList.remove("open");
+      var drawer = document.getElementById("menuDrawer");
+      var back = document.getElementById("menuBackdrop");
+      var abrir = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", abrir);
+      back.classList.toggle("open", abrir);
+    }
+
+    function toggleSearch() {
+      cerrarMenu();
+      var d = document.getElementById("searchDrawer");
+      d.classList.toggle("open");
+      if (d.classList.contains("open")) document.getElementById("txtBuscar").focus();
+    }
+
+    function mostrarCarritoPreviewRastreo() {
+      var salidaEl = document.getElementById("salida");
+      if (!salidaEl) return;
+      if (salidaEl.dataset.buscado === "1") return;
+      salidaEl.innerHTML =
+        '<div style="margin:14px 0;padding:14px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:bold;color:#374151;margin-bottom:12px;">' +
+            '<span>📦 Avance del envío: Preparando</span><span>Tramo 1 de 4</span>' +
+          '</div>' +
+          '<div style="position:relative;height:40px;display:flex;align-items:flex-end;padding-bottom:6px;">' +
+            '<div style="position:absolute;left:14%;top:0;transform:translateX(-50%);font-size:20px;">📦🛒</div>' +
+            '<div style="width:100%;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;">' +
+              '<div style="width:20%;height:100%;background:#2563eb;border-radius:999px;"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function abrirRastreo() {
+      cerrarMenu();
+      document.getElementById("searchDrawer").classList.remove("open");
+      vistaRastreoActiva = true;
+      seccionActual = "Rastreo de Envíos";
+      document.getElementById("vistaCatalogo").style.display = "none";
+      document.getElementById("vistaRastreo").style.display = "block";
+      mostrarCarritoPreviewRastreo();
+      if (window.CATALOGO_DATA) aplicarDatosCatalogo(window.CATALOGO_DATA);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cerrarRastreo() {
+      vistaRastreoActiva = false;
+      document.getElementById("vistaRastreo").style.display = "none";
+      document.getElementById("vistaCatalogo").style.display = "block";
+    }
+
+    function abrirChatModal() {
+      var modal = document.getElementById("chatModal");
+      var frame = document.getElementById("chatFrame");
+      var ext = document.getElementById("chatExtLink");
+      var url = (window.CATALOGO_DATA && window.CATALOGO_DATA.urlChat) || URL_CHAT_TAWK;
+
+      if (ext) ext.href = url;
+      if (modal) modal.classList.add("open");
+      if (!frame) return;
+
+      clearTimeout(window.__chatKickTimer);
+      frame.dataset.tawkOk = "0";
+      frame.src = "about:blank";
+      requestAnimationFrame(function () {
+        frame.src = url;
+      });
+
+      window.__chatKickTimer = setTimeout(function () {
+        if (!modal || !modal.classList.contains("open")) return;
+        try {
+          var h = frame.getBoundingClientRect().height;
+          if (h > 0 && frame.dataset.tawkOk !== "1") {
+            frame.src = url;
+          }
+        } catch (_) {}
+      }, 1200);
+
+      frame.onload = function () {
+        frame.dataset.tawkOk = "1";
+        clearTimeout(window.__chatKickTimer);
+      };
+    }
+
+    function cerrarChatModal() {
+      clearTimeout(window.__chatKickTimer);
+      var modal = document.getElementById("chatModal");
+      var frame = document.getElementById("chatFrame");
+      if (modal) modal.classList.remove("open");
+      if (frame) {
+        frame.dataset.tawkOk = "0";
+        frame.src = "about:blank";
+      }
+    }
+
+    function renderMenu() {
+
+if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
+    SECCIONES.splice(2, 0, "Consulta PVP");
+  }
+
+      document.getElementById("menuGrid").innerHTML = SECCIONES.map(function(sec) {
+        var cls = sec === seccionActual ? "menu-item active" : "menu-item";
+        return '<button class="' + cls + '" type="button" onclick="seleccionarSeccion(\'' + sec.replace(/'/g, "\\'") + '\')">' + sec + '</button>';
+      }).join("");
+    }
+
+    function seleccionarSeccion(sec) {
+      cerrarRastreo();
+      if (norm(sec).indexOf("rastreo") !== -1) {
+        cerrarMenu();
+        abrirRastreo();
+        return;
+      }
+      seccionActual = sec;
+      guardarSeccionParaVolver(sec);
+      document.getElementById("tituloSeccion").textContent = sec;
+      actualizarIntroSeccion(sec, window.CATALOGO_DATA);
+      cerrarMenu();
+      if (window.CATALOGO_DATA) aplicarDatosCatalogo(window.CATALOGO_DATA);
+      else {
+        renderMenu();
+        renderGrid();
+      }
+    }
+
+    function moverSlide(delta) {
+      slideIdx = (slideIdx + delta + SLIDES.length) % SLIDES.length;
+      var s = SLIDES[slideIdx];
+      var hero = document.getElementById("heroBanner");
+      var img = document.getElementById("slideImg");
+      var titleEl = document.getElementById("slideTitle");
+      var subEl = document.getElementById("slideSubtitle");
+
+      if (titleEl) titleEl.textContent = (s && s.titulo) || seccionActual;
+      if (subEl) {
+        var sub = (s && s.subtitulo) || "";
+        subEl.textContent = sub;
+        subEl.style.display = sub ? "block" : "none";
+      }
+      if (hero) hero.classList.toggle("hero-fullbleed", !!(s && s.fullbleed));
+      if (img && s && s.img) {
+        img.style.display = "block";
+        if (img.src !== s.img) {
+          clearTimeout(window.__slideFadeTimer);
+          img.classList.add("is-fading");
+          window.__slideFadeTimer = setTimeout(function() {
+            img.src = s.img;
+            requestAnimationFrame(function() {
+              img.classList.remove("is-fading");
+            });
+          }, 350);
+        } else {
+          img.classList.remove("is-fading");
+        }
+      }
+    }
+
+    var carruselTimer = null;
+
+    function iniciarCarruselAuto(ms) {
+      var intervalo = ms || 8000;
+      if (carruselTimer) {
+        clearInterval(carruselTimer);
+        carruselTimer = null;
+      }
+      if (!Array.isArray(SLIDES) || SLIDES.length <= 1) return;
+
+      carruselTimer = setInterval(function() {
+        if (vistaRastreoActiva) return;
+        var secEtq = document.getElementById("secEtiquetaEnvio");
+        if (secEtq && secEtq.style.display !== "none") return;
+        moverSlide(1);
+      }, intervalo);
+    }
+
+    function renderGrid() {
+      var q = norm(document.getElementById("txtBuscar").value);
+      var esPrincipal = norm(seccionActual) === "pagina principal";
+      var cont = document.getElementById("gridCards");
+
+      if (esSeccionPVP(seccionActual) && !q) {
+        window._GRID_ITEMS = [];
+        document.getElementById("contadorItems").textContent = "Herramienta PVP";
+        cont.style.display = "block";
+        cont.innerHTML = renderCajaPVPEmbed();
+        return;
+      } else {
+        cont.style.display = "";
+      }
+
+      if (esPrincipal && !q) {
+        var secs = SECCIONES.filter(function(s) {
+          var n = norm(s);
+          return n !== "pagina principal" && n.indexOf("rastreo") === -1 && n.indexOf("consulta pvp") === -1;
+        });
+        var bannersCfg = (window.CATALOGO_DATA && (window.CATALOGO_DATA.bannersSeccion || window.CATALOGO_DATA.banners)) || {};
+
+        var tarjetasSec = secs.map(function(sec) {
+          var secKey = norm(sec);
+          var prodPortada = ITEMS.find(function(it) {
+            return norm(it.nombre) === secKey && it.img && it.img !== LOGO_URL;
+          });
+          var prodSec = prodPortada || ITEMS.find(function(it) {
+            return norm(it.cat) === secKey && it.img && it.img !== LOGO_URL;
+          });
+          var banCfg = buscarPorClaveNormalizada(bannersCfg, sec);
+          var banImg = (banCfg && banCfg.imagen) ? resolverImg(banCfg.imagen) : "";
+          var imgUrl = (prodSec && prodSec.img) || banImg || LOGO_URL;
+          var secEsc = String(sec).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          var irSec = "seleccionarSeccion('" + secEsc + "'); window.scrollTo({top:0,behavior:'smooth'});";
+
+          return '<article class="card">' +
+            '<img class="card-sec-link" src="' + imgUrl + '" alt="' + sec + '" title="Ir a ' + sec + '" onclick="' + irSec + '" onerror="this.onerror=null;this.src=\'' + LOGO_URL + '\';">' +
+            '<div class="cat" onclick="' + irSec + '">SECCIÓN</div>' +
+            '<div class="title" onclick="' + irSec + '">' + sec + '</div>' +
+            '<div class="ref">Ver productos de esta sección</div>' +
+            '<div class="pvp">Consultar</div>' +
+            '<div class="btns">' +
+              '<a class="btn-pedir" href="javascript:void(0)" onclick="' + irSec + '">Abrir</a>' +
+            '</div>' +
+          '</article>';
+        });
+
+        window._GRID_ITEMS = [];
+        document.getElementById("contadorItems").textContent = tarjetasSec.length + " secciones";
+        cont.innerHTML = tarjetasSec.length ? tarjetasSec.join("") : '<div class="card" style="grid-column:1/-1;text-align:center;">Sin secciones.</div>';
+        return;
+      }
+
+      var lista = ITEMS.filter(function(it) {
+        var okSec = esPrincipal || norm(it.cat) === norm(seccionActual);
+        var okQ = !q || norm(it.nombre + " " + it.ref + " " + it.cat).indexOf(q) !== -1;
+        return okSec && okQ;
+      });
+      window._GRID_ITEMS = lista;
+      document.getElementById("contadorItems").textContent = lista.length + " resultados";
+      if (!lista.length) {
+        cont.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">Sin items en esta sección.</div>';
+        return;
+      }
+      cont.innerHTML = lista.map(function(it, idx) {
+        var refLimpia = limpiarRef(it.ref);
+        var msg = encodeURIComponent("Hola Sonoelec, consulto: " + it.nombre + (refLimpia ? (" (" + refLimpia + ")") : ""));
+        var precio = it.pvp > 0 ? "$" + Number(it.pvp).toFixed(2) : (it.nota || "Consultar");
+        var catEsc = String(it.cat || "Página principal").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        var irSec = "seleccionarSeccion('" + catEsc + "'); window.scrollTo({top:0,behavior:'smooth'});";
+        var accionProducto = "irAFichaWeb(" + idx + ");";
+        return '<article class="card">' +
+          '<img class="card-sec-link" src="' + it.img + '" alt="' + it.nombre + '" onclick="' + accionProducto + '" onerror="this.onerror=null;this.src=\'' + LOGO_URL + '\';">' +
+          '<div class="cat" onclick="' + irSec + '">' + it.cat + '</div>' +
+          '<div class="title" onclick="' + accionProducto + '">' + it.nombre + '</div>' +
+          '<div class="ref">' + (refLimpia ? ("Ref: " + refLimpia) : "") + '</div>' +
+          '<div class="pvp">' + precio + '</div>' +
+          '<div class="btns">' +
+            '<a class="btn-pedir" href="javascript:void(0)" onclick="' + accionProducto + '">Ficha</a>' +
+            '<a class="btn-nota" href="https://wa.me/' + WA + '?text=' + msg + '" target="_blank" rel="noopener" title="WhatsApp">' +
+              '<img src="https://raw.githubusercontent.com/sonoelec/sonoelec/main/img/watsap.png" alt="WhatsApp" onerror="this.style.display=\'none\';">' +
+            '</a>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+
+    function compartirPagina() {
+      var enlace = (window.location.protocol === "file:")
+        ? "https://sonoelec.github.io/sonoelec/catalogo-web.html"
+        : window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(enlace), "_blank", "noopener");
+    }
+
+    function aplicarDatosCatalogo(data) {
+      if (!data || typeof data !== "object") return;
+      window.CATALOGO_DATA = data;
+
+      if (data.waNumero) WA = String(data.waNumero).replace(/\D/g, "") || WA;
+
+      if (Array.isArray(data.secciones) && data.secciones.length) {
+        var extra = data.secciones.map(function(s) {
+          return typeof s === "string" ? s : (s.nombre || s.titulo || "");
+        }).filter(Boolean);
+        SECCIONES = ["Página principal"].concat(extra.filter(function(n) {
+          return norm(n) !== "pagina principal";
+        }));
+      }
+
+      var claveBanner = vistaRastreoActiva ? "Rastreo de Envíos" : seccionActual;
+      var banners = data.bannersSeccion || data.banners || {};
+      var ban = buscarPorClaveNormalizada(banners, claveBanner);
+      if (!ban && !vistaRastreoActiva) ban = banners["Página principal"] || data.bannerOverlay || null;
+
+      var badgeEl = document.getElementById("heroBadge");
+      if (badgeEl) {
+        badgeEl.textContent = vistaRastreoActiva
+          ? "Envíos Ecuador"
+          : ((ban && (ban.badge || ban.etiqueta)) || data.badgeBanner || "Envíos a todo el Ecuador");
+      }
+
+      var bgBanner = document.getElementById("heroBg") || document.querySelector(".hero-bg");
+      if (bgBanner) {
+        bgBanner.style.display = "block";
+        bgBanner.src = BANER_URL;
+      }
+
+      var imgsBanner = [];
+      if (ban) {
+        if (Array.isArray(ban.carrusel) && ban.carrusel.length) imgsBanner = ban.carrusel;
+        else if (Array.isArray(ban.imagenes) && ban.imagenes.length) imgsBanner = ban.imagenes;
+        else if (ban.imagen) imgsBanner = [ban.imagen];
+      }
+
+      var tituloBan = (ban && (ban.titulo || ban.texto)) || claveBanner;
+      var subtituloBan = vistaRastreoActiva ? "" : ((ban && (ban.subtitulo || ban.descripcion)) || "");
+
+      if (imgsBanner.length) {
+        SLIDES = imgsBanner.map(function(u) {
+          return { titulo: tituloBan, subtitulo: subtituloBan, img: resolverImg(u), fullbleed: false };
+        });
+      } else {
+        SLIDES = [{
+          titulo: tituloBan,
+          subtitulo: subtituloBan,
+          img: vistaRastreoActiva ? ENVIOS_IMG : LOGO_URL,
+          fullbleed: false
+        }];
+      }
+      slideIdx = 0;
+      moverSlide(0);
+
+      iniciarCarruselAuto(3000);
+
+      if (Array.isArray(data.productos) && data.productos.length) {
+        ITEMS = data.productos.map(function(p) {
+          return {
+            id: p.id || "",
+            cat: p.categoria || p.seccion || "Página principal",
+            nombre: p.nombre || p.titulo || "Producto",
+            ref: p.referencia || p.ref || "",
+            ficha: p.ficha || "",
+            specs: p.especificaciones || p.specs || p.descripcion || "",
+            pvp: Number(p.precio || p.pvp || 0) || 0,
+            nota: p.nota || p.precioTexto || "",
+            img: resolverImg(p.imagen || p.img || "")
+          };
+        });
+      }
+
+      var btnDesc = document.getElementById("btnDescargas");
+      var urlDesc = data.urlDescargas || data.urlDescarga;
+      if (btnDesc && urlDesc) btnDesc.href = urlDesc;
+
+      actualizarIntroSeccion(seccionActual, data);
+      renderMenu();
+      renderGrid();
+    }
+
+    (function cargarCatalogoExterno() {
+      try {
+        var guardado = localStorage.getItem(STORAGE_KEY);
+        if (guardado) aplicarDatosCatalogo(JSON.parse(guardado));
+      } catch (e) {}
+
+      fetch(URL_JSON + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            aplicarDatosCatalogo(data);
+          }
+        })
+        .catch(function() {});
+    })();                          
+
+  (function hacerBotonMovible() {
+      var btn = document.getElementById("btnHablarLinea");
+      if (!btn) return;
+
+      var IMG_URL = "https://github.com/sonoelec/sonoelec/blob/main/img/hablar-en-linea.png?raw=true";
+
+    // Fuerza estructura: círculo verde con ícono SE + texto (sin puntito suelto)
+      btn.querySelectorAll(".dot-live, #wrapIconoSonoelec, #dotCornerSonoelec").forEach(function(el) {
+        el.remove();
+      });
+
+      var img = btn.querySelector("#imgHablarLinea");
+      if (!img) {
+        img = document.createElement("img");
+        img.id = "imgHablarLinea";
+        img.alt = "Soporte Sonoelec";
+        btn.prepend(img);
+      }
+      img.style.cssText = "display:inline-block !important;width:38px !important;height:30px !important;min-width:30px !important;border-radius:50% !important;object-fit:contain !important;background:#16a34a !important;padding:2px !important;box-shadow:0 0 0 2px #22c55e !important;flex:0 0 auto !important;pointer-events:none !important;";
+      img.src = IMG_URL;
+      img.onerror = function() {
+        if (btn.querySelector("#seFallbackBadge")) return;
+        var badge = document.createElement("span");
+        badge.id = "seFallbackBadge";
+        badge.textContent = "SE";
+        badge.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:38px;height:28px;min-width:88px;border-radius:50%;background:#16a34a;color:#ffffff;font-weight:900;font-size:11px;box-shadow:0 0 0 2px #22c55e;flex:0 0 auto;";
+        img.replaceWith(badge);
+      };
+
+      Array.from(btn.childNodes).forEach(function(nodo) {
+        if (nodo.nodeType === 3 && nodo.textContent.trim()) {
+          nodo.remove();
+        }
+      });
+      btn.querySelectorAll("span").forEach(function(sp) {
+        if (sp.id !== "seFallbackBadge" && sp.id !== "txtHablarLinea") {
+          sp.remove();
+        }
+      });
+
+
+
+      var txt = btn.querySelector("#txtHablarLinea");
+      if (!txt) {
+        txt = document.createElement("span");
+        txt.id = "txtHablarLinea";
+        btn.appendChild(txt);
+      }
+      txt.textContent = "Hablar en línea";
+
+ btn.style.display = "inline-flex";
+btn.style.alignItems = "center";
+btn.style.gap = "2px";
+btn.style.padding = "7px 15px 7px 9px";
+btn.style.touchAction = "none";
+
+      var STORAGE_KEY = "sono_hablar_pos_v1";
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
+          var maxX0 = Math.max(8, window.innerWidth - (btn.offsetWidth || 150) - 8);
+          var maxY0 = Math.max(58, window.innerHeight - (btn.offsetHeight || 44) - 74);
+          btn.style.left = Math.max(8, Math.min(maxX0, saved.left)) + "px";
+          btn.style.top = Math.max(58, Math.min(maxY0, saved.top)) + "px";
+          btn.style.right = "auto";
+          btn.style.bottom = "auto";
+        }
+      } catch (e) {}
+
+      var activePointerId = null, arrastra = false, movio = false;
+      var startX = 0, startY = 0, origX = 0, origY = 0;
+
+      var savedPointerId = null;
+
+      function soltarArrastre() {
+        if (savedPointerId !== null) {
+          try { if (btn.releasePointerCapture) btn.releasePointerCapture(savedPointerId); } catch (err) {}
+        }
+        savedPointerId = null;
+        activePointerId = null;
+        arrastra = false;
+        btn.classList.remove("dragging");
+        btn.style.cursor = "pointer";
+      }
+
+      btn.addEventListener("pointerdown", function(e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        var rect = btn.getBoundingClientRect();
+        activePointerId = e.pointerId;
+        savedPointerId = e.pointerId;
+        arrastra = true;
+        movio = false;
+        startX = e.clientX; startY = e.clientY; origX = rect.left; origY = rect.top;
+        btn.style.left = rect.left + "px";
+        btn.style.top = rect.top + "px";
+        btn.style.right = "auto";
+        btn.style.bottom = "auto";
+        btn.style.cursor = "grabbing";
+        btn.classList.add("dragging");
+      });
+
+      btn.addEventListener("pointermove", function(e) {
+        if (!arrastra || e.pointerId !== activePointerId) return;
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 7 || Math.abs(dy) > 7) movio = true;
+        if (!movio) return;
+        var maxX = window.innerWidth - btn.offsetWidth - 8;
+        var maxY = window.innerHeight - btn.offsetHeight - 74;
+        btn.style.left = Math.max(8, Math.min(maxX, origX + dx)) + "px";
+        btn.style.top = Math.max(58, Math.min(maxY, origY + dy)) + "px";
+      });
+
+      btn.addEventListener("pointerup", function(e) {
+        if (e.pointerId !== activePointerId) return;
+        var fueArrastre = movio;
+        soltarArrastre();
+        if (fueArrastre) {
+          var rect = btn.getBoundingClientRect();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ left: rect.left, top: rect.top })); } catch (err) {}
+          setTimeout(function() { movio = false; }, 30);
+        }
+      });
+      btn.addEventListener("pointercancel", soltarArrastre);
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        if (movio) { movio = false; return; }
+        abrirChatModal();
+      });
+    })();
+
+    (function() {
+      var SHEET_ID = "12614CaFJH8tB1jPfq8pxODHeLF_CMS7pRSD6FIAV_bw";
+      var URLS_COURIERS = {
+        "URBANO": "https://urbano.com.ec/",
+        "URBANO EXPRES": "https://urbano.com.ec/",
+        "URBANO EXPRESS": "https://urbano.com.ec/",
+        "TRANS ESMERALDAS": "https://te.novoerponline.com/erastreo",
+        "LAR COURIER": "https://fenix.laarcourier.com/Tracking/",
+        "LAAR COURIER": "https://fenix.laarcourier.com/Tracking/",
+        "SERVIENTREGA": "https://www.servientrega.com.ec/",
+        "TRAMACO": "https://www.tramaco.com.ec/",
+        "TRAMACO EXPRESS": "https://www.tramaco.com.ec/"
+      };
+
+      var inputBusqueda = document.getElementById("datoBusqueda");
+      var btnBuscar = document.getElementById("btnBuscar");
+      var salida = document.getElementById("salida");
+      if (!inputBusqueda || !btnBuscar || !salida) return;
+
+      function normalizar(t) { return String(t || "").trim().toUpperCase().replace(/\s+/g, " "); }
+
+      function obtenerTramo(estadoTexto, tramoColumna) {
+        var numTramo = parseInt(String(tramoColumna || "").trim(), 10);
+        if (!isNaN(numTramo) && numTramo >= 1 && numTramo <= 4) {
+          var pctMap = { 1: 20, 2: 50, 3: 80, 4: 100 };
+          var lblMap = { 1: "Preparando", 2: "En tránsito", 3: "En reparto", 4: "Entregado" };
+          return { tramo: numTramo, pct: pctMap[numTramo], etiqueta: lblMap[numTramo] };
+        }
+        var est = normalizar(estadoTexto);
+        if (est.indexOf("ENTREGADO") !== -1) return { tramo: 4, pct: 100, etiqueta: "Entregado" };
+        if (est.indexOf("REPARTO") !== -1 || est.indexOf("AGENCIA") !== -1 || est.indexOf("ENTREGA") !== -1 || est.indexOf("RUTA") !== -1) return { tramo: 3, pct: 80, etiqueta: "En reparto" };
+        if (est.indexOf("TRANSITO") !== -1 || est.indexOf("TRÁNSITO") !== -1 || est.indexOf("CAMINO") !== -1 || est.indexOf("VIAJE") !== -1) return { tramo: 2, pct: 50, etiqueta: "En tránsito" };
+        return { tramo: 1, pct: 20, etiqueta: "Preparando" };
+      }
+
+      function renderCarritoTramos(estadoTexto, tramoColumna) {
+        var info = obtenerTramo(estadoTexto, tramoColumna);
+        var leftCarrito = Math.max(5, Math.min(92, info.pct - 6));
+        return (
+          '<div style="margin:14px 0;padding:14px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:bold;color:#374151;margin-bottom:12px;">' +
+              '<span>📦 Avance del envío: ' + info.etiqueta + '</span><span>Tramo ' + info.tramo + ' de 4</span>' +
+            '</div>' +
+            '<div style="position:relative;height:40px;display:flex;align-items:flex-end;padding-bottom:6px;">' +
+              '<div style="position:absolute;left:' + leftCarrito + '%;top:0;transform:translateX(-50%);font-size:20px;transition:left 0.3s ease;">📦🛒</div>' +
+              '<div style="width:100%;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;">' +
+                '<div style="width:' + info.pct + '%;height:100%;background:#2563eb;border-radius:999px;transition:width 0.3s ease;"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function obtenerUrlCourier(nombreCourier, urlColumna) {
+        var urlLimpia = String(urlColumna || "").trim();
+        if (/^https?:\/\//i.test(urlLimpia)) return urlLimpia;
+        var clave = normalizar(nombreCourier);
+        if (URLS_COURIERS[clave]) return URLS_COURIERS[clave];
+        for (var k in URLS_COURIERS) {
+          if (clave.indexOf(k) !== -1) return URLS_COURIERS[k];
+        }
+        return "https://www.google.com/search?q=" + encodeURIComponent("rastreo " + nombreCourier);
+      }
+
+      function copiarTexto(texto, onDone) {
+        if (!texto) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(texto).then(onDone).catch(function() { copiarFallback(texto, onDone); });
+        } else {
+          copiarFallback(texto, onDone);
+        }
+      }
+
+      function copiarFallback(texto, onDone) {
+        var area = document.createElement("textarea");
+        area.value = texto;
+        area.style.position = "fixed";
+        area.style.top = "-1000px";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        if (typeof onDone === "function") onDone();
+      }
+
+      function renderMensaje(texto, esError) {
+        salida.innerHTML = '<div style="padding:14px;border-radius:10px;font-size:16px;line-height:1.45;background:' +
+          (esError ? "#fef2f2;color:#991b1b;border:1px solid #fecaca;" : "#f3f4f6;color:#1f2937;border:1px solid #e5e7eb;") +
+          '">' + texto + '</div>';
+      }
+
+      function buscarEnFilas(filas, termino) {
+        var encontrados = [];
+        for (var i = 0; i < filas.length; i++) {
+          var c = filas[i].c || [];
+          var cedula = c[0] && c[0].v != null ? String(c[0].v).trim() : "";
+          var cliente = c[1] && c[1].v != null ? String(c[1].v).trim() : "";
+          var courier = c[2] && c[2].v != null ? String(c[2].v).trim() : "";
+          var guia = c[3] && c[3].v != null ? String(c[3].v).trim() : "";
+          var estado = c[4] && c[4].v != null ? String(c[4].v).trim() : "";
+          var urlExtra = c[5] && c[5].v != null ? String(c[5].v).trim() : "";
+          var tramoManual = c[6] && c[6].v != null ? String(c[6].v).trim() : "";
+          if (i === 0 && normalizar(cedula).indexOf("CEDULA") !== -1 && normalizar(guia).indexOf("GUIA") !== -1) continue;
+          if (normalizar(cedula) === termino || normalizar(guia) === termino) {
+            encontrados.push({ cedula: cedula, cliente: cliente, courier: courier, guia: guia, estado: estado, urlExtra: urlExtra, tramoManual: tramoManual });
+          }
+        }
+        return encontrados;
+      }
+
+      function mostrarResultados(lista) {
+        salida.dataset.buscado = "1";
+        if (!lista.length) {
+          renderMensaje("No se encontraron envíos con ese dato. Verifica tu cédula o guía.", true);
+          return;
+        }
+        salida.innerHTML = "";
+        lista.forEach(function(item) {
+          var card = document.createElement("div");
+          card.style.cssText = "background:#f9fafb;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin-bottom:12px;font-size:16px;line-height:1.55;";
+          var guiaEscapada = item.guia || "Sin guía";
+          var courierEscapado = item.courier || "Courier";
+          var urlDestino = obtenerUrlCourier(item.courier, item.urlExtra);
+          card.innerHTML =
+            '<div><strong>Cliente:</strong> ' + (item.cliente || "-") + '</div>' +
+            '<div><strong>Cédula:</strong> ' + (item.cedula || "-") + '</div>' +
+            '<div><strong>Courier:</strong> ' + courierEscapado + '</div>' +
+            '<div style="margin:8px 0;"><strong>Guía (toca para copiar):</strong> ' +
+              '<button type="button" class="btn-guia-copiar" style="margin-left:6px;padding:6px 12px;font-size:16px;font-weight:bold;background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;border-radius:8px;cursor:pointer;">' + guiaEscapada + '</button>' +
+              '<span class="estado-copiado" style="display:block;margin-top:6px;font-size:14px;color:#047857;font-weight:bold;"></span>' +
+            '</div>' +
+            '<div><strong>Estado:</strong> ' + (item.estado || "-") + '</div>' +
+            renderCarritoTramos(item.estado, item.tramoManual) +
+            '<a href="' + urlDestino + '" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:14px;text-align:center;padding:14px;background:#16a34a;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;border-radius:10px;">Rastrear en ' + courierEscapado + '</a>';
+          var btnGuia = card.querySelector(".btn-guia-copiar");
+          var estadoCopiado = card.querySelector(".estado-copiado");
+          btnGuia.addEventListener("click", function() {
+            if (!item.guia) return;
+            copiarTexto(item.guia, function() {
+              estadoCopiado.textContent = "Guía copiada: " + item.guia + " (lista para pegar)";
+            });
+          });
+          salida.appendChild(card);
+        });
+      }
+
+      window.sonoelecRastreoCallback = function(resp) {
+        try {
+          if (!resp || resp.status === "error" || !resp.table || !resp.table.rows) {
+            renderMensaje("No se pudo leer la hoja de envíos. Revisa que esté compartida como lector.", true);
+            return;
+          }
+          mostrarResultados(buscarEnFilas(resp.table.rows, normalizar(inputBusqueda.value)));
+        } catch (err) {
+          renderMensaje("Ocurrió un problema al procesar los datos.", true);
+        }
+      };
+
+      function ejecutarBusqueda() {
+        var termino = normalizar(inputBusqueda.value);
+        if (!termino) {
+          renderMensaje("Escribe tu cédula o número de guía antes de buscar.", true);
+          return;
+        }
+        renderMensaje("Buscando envío...", false);
+        var anterior = document.getElementById("script-gviz-sonoelec");
+        if (anterior) anterior.remove();
+        var s = document.createElement("script");
+        s.id = "script-gviz-sonoelec";
+        s.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=responseHandler:sonoelecRastreoCallback&_ts=" + Date.now();
+        s.onerror = function() { renderMensaje("Error de conexión al consultar la hoja de envíos.", true); };
+        document.body.appendChild(s);
+      }
+
+      btnBuscar.addEventListener("click", ejecutarBusqueda);
+      inputBusqueda.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") { e.preventDefault(); ejecutarBusqueda(); }
+      });
+    })();
+
+    actualizarIntroSeccion(seccionActual, null);
+    renderMenu();
+    renderGrid();
+
+    (function () {
+      var ultimoTextoBuscado = "";
+
+      function obtenerDrawer() {
+        return document.getElementById("searchDrawer") || document.querySelector(".search-drawer");
+      }
+
+      function esBotonBuscar(target, drawer) {
+        if (!target) return false;
+        var btn = target.closest("button, [role='button'], a, span, i, svg");
+        if (!btn) return false;
+        if (drawer && drawer.contains(btn)) {
+          var txt = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+          if (txt === "×" || txt === "x" || btn.classList.contains("close") || btn.classList.contains("btn-cerrar")) {
+            return false;
+          }
+          return true;
+        }
+        var info = ((btn.id || "") + " " + (btn.className || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.innerText || "")).toLowerCase();
+        return /buscar|search|lupa/.test(info);
+      }
+
+      function capturarTexto(drawer) {
+        var candidatos = [];
+        if (document.activeElement && document.activeElement.tagName === "INPUT") {
+          candidatos.push(document.activeElement);
+        }
+        if (drawer) {
+          drawer.querySelectorAll("input, textarea").forEach(function (el) {
+            if (candidatos.indexOf(el) === -1) candidatos.push(el);
+          });
+        }
+        for (var i = 0; i < candidatos.length; i++) {
+          var inp = candidatos[i];
+          if (inp.id === "datoBusqueda") continue;
+          var v = (inp.value || "").trim();
+          if (v) {
+            ultimoTextoBuscado = v;
+            return inp;
+          }
+        }
+        return null;
+      }
+
+      function aplicarSoloCierreYLimpiezaVisual(drawer, inp) {
+        if (drawer) drawer.classList.remove("open");
+        if (!inp || !ultimoTextoBuscado) return;
+
+        inp.setAttribute("data-buscado", ultimoTextoBuscado);
+
+        var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+        if (desc && desc.set) {
+          desc.set.call(inp, "");
+          setTimeout(function () {
+            var h1 = document.querySelector("h1, h2, .titulo-seccion, #tituloSeccion");
+            var textoTitulo = h1 ? (h1.textContent || "").toLowerCase() : "";
+            if (textoTitulo.indexOf("página principal") !== -1 || textoTitulo.indexOf("pagina principal") !== -1) {
+              desc.set.call(inp, ultimoTextoBuscado);
+            }
+          }, 120);
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var drawer = obtenerDrawer();
+        if (!esBotonBuscar(e.target, drawer)) return;
+        var inp = capturarTexto(drawer);
+        if (!inp) return;
+        setTimeout(function () {
+          aplicarSoloCierreYLimpiezaVisual(drawer, inp);
+        }, 250);
+      }, true);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        var drawer = obtenerDrawer();
+        var inp = capturarTexto(drawer);
+        if (!inp || e.target !== inp) return;
+        setTimeout(function () {
+          aplicarSoloCierreYLimpiezaVisual(drawer, inp);
+        }, 250);
+      }, true);
+    })();
+
+    function asegurarSeccionEtiqueta() {
+      var sec = document.getElementById("secEtiquetaEnvio");
+      if (sec) return sec;
+      sec = document.createElement("section");
+      sec.id = "secEtiquetaEnvio";
+      sec.style.cssText = "display:block;max-width:980px;margin:14px auto 86px;padding:0 12px;position:relative;z-index:50;";
+      sec.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);">' +
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" onclick="cerrarVistaEtiqueta()" style="background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer;">← Volver</button>' +
+            '<strong style="color:#5c0f24;">Etiqueta de envío • Sonoelec</strong>' +
+          '</div>' +
+        '</div>' +
+        '<div style="background:#fff;border:2px solid #111827;border-radius:12px;padding:16px;margin-bottom:14px;">' +
+          '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #111827;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:12px;">' +
+
+
+              '<img id="logoSonoelecEtq" src="' + LOGO_URL + '" alt="Logo Sonoelec" style="width:54px;height:54px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid #e5e7eb;padding:3px;flex-shrink:0;" onerror="if(!this.dataset.fb){this.dataset.fb=\'1\';this.src=\'https://sonoelec.github.io/sonoelec/logo_sonoelec.png\';}else{this.style.display=\'none\';}">' +
+
+              '<div>' +
+                '<div style="font-size:12px;font-weight:700;color:#5c0f24;">REMITENTE</div>' +
+                '<div style="font-size:18px;font-weight:800;color:#111827;line-height:1.15;">SONOELEC</div>' +
+                '<div style="font-size:12px;color:#4b5563;">Envíos a todo el Ecuador</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:right;"><div style="font-size:12px;color:#6b7280;">ORDEN</div><div id="prevOrden" style="font-size:16px;font-weight:800;color:#111827;"></div></div>' +
+          '</div>' +
+
+      '<div style="background:#f9fafb;border:1px solid #d1d5db;border-radius:8px;padding:12px;">' +
+            '<div style="font-size:12px;font-weight:800;color:#5c0f24;margin-bottom:6px;">PARA / DESTINATARIO</div>' +
+            '<div id="prevNombre" style="font-size:16px;font-weight:700;color:#111827;"></div>' +
+            '<div id="prevCedulaTel" style="font-size:13px;color:#374151;"></div>' +
+            '<div id="prevCiudad" style="font-size:14px;font-weight:600;color:#111827;margin-top:4px;"></div>' +
+            '<div id="prevDireccion" style="font-size:13px;color:#374151;"></div>' +
+            '<div id="prevReferencia" style="font-size:12px;color:#6b7280;"></div>' +
+            '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #9ca3af;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;">' +
+              '<strong id="prevBultos"></strong>' +
+              '<span id="prevProductos"></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;">' +
+          '<h3 style="margin:0 0 12px;color:#111827;font-size:16px;">Datos de envío • Etiqueta Sonoelec</h3>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px;">' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Nombre del cliente<input id="etqNombre" type="text" placeholder="Ej: Carlos Vera" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Cédula / RUC<input id="etqCedula" type="text" placeholder="Ej: 1309876543" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Teléfono / WhatsApp<input id="etqTelefono" type="text" placeholder="Ej: 0991234567" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Ciudad / Cantón / Provincia<input id="etqCiudad" type="text" placeholder="Ej: Manta, Manabí" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Dirección<input id="etqDireccion" type="text" placeholder="Calle principal y secundaria" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Referencia<input id="etqReferencia" type="text" placeholder="Ej: Frente a la farmacia" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+            '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;">Bultos / Nota<input id="etqBultos" type="text" placeholder="1 bulto • Frágil" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;"></label>' +
+          '</div>' +
+          '<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;margin-bottom:12px;">Productos / Cantidades (opcional)<textarea id="etqProductos" rows="2" placeholder="Ej: 2x Condensadores Axiales 225J • 1x Módulo CA-901" oninput="actualizarEtiquetaPreview()" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;resize:vertical;"></textarea></label>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<button type="button" onclick="enviarEtiquetaWhatsApp()" style="background:#15803d;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;">Enviar datos + enlace por WhatsApp</button>' +
+            '<button type="button" onclick="copiarEnlaceEtiqueta()" style="background:#374151;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;">Copiar enlace</button>' +
+            '<button type="button" onclick="limpiarEtiquetaForm()" style="background:#e5e7eb;color:#111827;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;">Limpiar</button>' +
+          '</div>' +
+          '<input id="etqLinkGenerado" type="text" readonly style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;font-size:12px;color:#374151;">' +
+        '</div>';
+      document.body.appendChild(sec);
+      return sec;
+    }
+
+    var ordenActualEtiqueta = "";
+
+    function generarCodigoEtiqueta() {
+      var num = Math.floor(100000 + Math.random() * 900000);
+      return "SONO-" + num;
+    }
+
+    function construirEnlaceEtiqueta(forzarNueva) {
+      var base = "https://sonoelec.github.io/sonoelec/etiqueta_envio.html";
+      if (forzarNueva || !ordenActualEtiqueta) {
+        ordenActualEtiqueta = generarCodigoEtiqueta();
+      }
+      var ced = (document.getElementById("etqCedula")?.value || "").trim();
+      var p = new URLSearchParams({
+        orden: ordenActualEtiqueta,
+        nombre: (document.getElementById("etqNombre")?.value || "").trim(),
+        cedula: ced,
+        ci: ced,
+        tel: (document.getElementById("etqTelefono")?.value || "").trim(),
+        ciudad: (document.getElementById("etqCiudad")?.value || "").trim(),
+        dir: (document.getElementById("etqDireccion")?.value || "").trim(),
+        ref: (document.getElementById("etqReferencia")?.value || "").trim(),
+        nota: (document.getElementById("etqBultos")?.value || "").trim(),
+        prod: (document.getElementById("etqProductos")?.value || "").trim()
+      });
+      var url = base + "?" + p.toString();
+      var out = document.getElementById("etqLinkGenerado");
+      if (out) out.value = url;
+      return url;
+    }
+
+    function actualizarEtiquetaPreview() {
+      var setTxt = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      var nombre = (document.getElementById("etqNombre")?.value || "").trim();
+      var ced = (document.getElementById("etqCedula")?.value || "").trim();
+      var tel = (document.getElementById("etqTelefono")?.value || "").trim();
+      var ciudad = (document.getElementById("etqCiudad")?.value || "").trim();
+      var dir = (document.getElementById("etqDireccion")?.value || "").trim();
+      var ref = (document.getElementById("etqReferencia")?.value || "").trim();
+      var bultos = (document.getElementById("etqBultos")?.value || "").trim();
+      var prod = (document.getElementById("etqProductos")?.value || "").trim();
+
+      setTxt("prevNombre", nombre || "DESTINATARIO");
+      var cedTel = [ced ? "Cédula: " + ced : "", tel ? "Tel: " + tel : ""].filter(Boolean).join(" • ");
+      setTxt("prevCedulaTel", cedTel);
+      setTxt("prevCiudad", ciudad ? "Ciudad: " + ciudad : "");
+      setTxt("prevDireccion", dir ? "Dirección: " + dir : "");
+      setTxt("prevReferencia", ref ? "Referencia: " + ref : "");
+      setTxt("prevBultos", bultos ? "Bultos: " + bultos : "");
+      setTxt("prevProductos", prod ? "Productos: " + prod : "");
+
+
+if (!ordenActualEtiqueta && typeof generarCodigoEtiqueta === "function") {
+    ordenActualEtiqueta = generarCodigoEtiqueta();
+  }
+  setTxt("prevOrden", ordenActualEtiqueta);
+
+
+
+      construirEnlaceEtiqueta(false);
+    }
+
+    function copiarEnlaceEtiqueta() {
+      var url = construirEnlaceEtiqueta(false);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).catch(function () {});
+    }
+
+    function enviarEtiquetaWhatsApp() {
+      var numeroSonoelec = "593979917676";
+      var url = construirEnlaceEtiqueta(false);
+
+      var v = function (id, fb) {
+        var el = document.getElementById(id);
+        var t = el && el.value ? el.value.trim() : "";
+        return t || (fb || "—");
+      };
+
+      var lineas = [
+        "NUEVA ETIQUETA DE ENVÍO — SONOELEC",
+        "Orden: " + ordenActualEtiqueta,
+        "Cliente: " + v("etqNombre", "—"),
+        "Cédula/RUC: " + v("etqCedula", "—"),
+        "Teléfono/WA: " + v("etqTelefono", "—"),
+        "Ciudad: " + v("etqCiudad", "—"),
+        "Dirección: " + v("etqDireccion", "—"),
+        "Referencia: " + v("etqReferencia", "—"),
+        "Bultos/Nota: " + v("etqBultos", "1 bulto • Frágil"),
+        "Productos: " + v("etqProductos", "—"),
+        "Enlace: " + url
+      ];
+
+      var waUrl = "https://wa.me/" + numeroSonoelec + "?text=" + encodeURIComponent(lineas.join("\n"));
+      window.open(waUrl, "_blank", "noopener");
+    }
+
+    function limpiarEtiquetaForm() {
+      ordenActualEtiqueta = "";
+      ["etqNombre","etqCedula","etqTelefono","etqCiudad","etqDireccion","etqReferencia","etqBultos","etqProductos"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      actualizarEtiquetaPreview();
+    }
+
+    function abrirVistaEtiqueta() {
+      if (typeof cerrarRastreo === "function") { try { cerrarRastreo(); } catch (e) {} }
+      var sec = asegurarSeccionEtiqueta();
+      document.querySelectorAll("header, main, section:not(#secEtiquetaEnvio), .catalogo-wrap, #gridProductos, .hero, .buscador-wrap").forEach(function (el) {
+        if (el.closest && el.closest("nav.bottom-nav")) return;
+        if (el.id === "fichaModal" || el.id === "searchDrawer" || el.id === "secEtiquetaEnvio") return;
+        if (!("prevDisp" in el.dataset)) el.dataset.prevDisp = el.style.display || "";
+        el.style.display = "none";
+      });
+      sec.style.display = "block";
+      actualizarEtiquetaPreview();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function cerrarVistaEtiqueta() {
+      var sec = document.getElementById("secEtiquetaEnvio");
+      if (sec) sec.style.display = "none";
+      document.querySelectorAll("[data-prev-disp]").forEach(function (el) {
+        el.style.display = el.dataset.prevDisp;
+        delete el.dataset.prevDisp;
+      });
+      if (typeof renderGrid === "function") { try { renderGrid(); } catch (e) {} }
+    }
+
+const URL_SHEETS_EXEC = "https://script.google.com/macros/s/AKfycbzFOpHdeGpxQo9QBJ2zn6tTXhYHOn0y0Swd4vCEwqsanlXSD06_VNbOPPgOhY5Xn5r4yg/exec";
+
+async function enviarNotaASheets(payload) {
+  await fetch(URL_SHEETS_EXEC, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+}
+
+function leerClienteDesdeModalNota(nota) {
+  const desdeNota = (nota && (nota.cliente || nota.clienteCiudad || nota.nombreCliente) || "").toString().trim();
+  if (desdeNota) return desdeNota;
+
+  const inputs = Array.from(document.querySelectorAll("input, textarea"));
+  const campoCliente = inputs.find((el) => {
+    const ph = (el.placeholder || "").toLowerCase();
+    const id = (el.id || "").toLowerCase();
+    return ph.includes("cliente") || id.includes("cliente");
+  });
+  return campoCliente ? campoCliente.value.trim() : "";
+}
+
+function leerFilasDesdeModalNota() {
+  const filas = [];
+  const trs = Array.from(document.querySelectorAll("table tr"));
+
+  for (const tr of trs) {
+    const celdas = tr.querySelectorAll("td");
+    if (celdas.length < 2) continue;
+
+    const textoProd = (celdas[0].innerText || celdas[0].textContent || "").trim();
+    if (!textoProd) continue;
+
+    const matchRef = textoProd.match(/Ref[:\s]+([A-Za-z0-9._-]+)/i);
+    const codigo = matchRef ? matchRef[1].trim() : "";
+    const producto = textoProd
+      .split(/Ref[:\s]/i)[0]
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const cantTexto = (celdas[1].innerText || celdas[1].textContent || "1").replace(/[^0-9.-]/g, "");
+    const cantidad = Math.abs(Number(cantTexto) || 1);
+
+    const subCelda = celdas[celdas.length - 1] || celdas[2];
+    const subTexto = (subCelda ? (subCelda.innerText || subCelda.textContent || "0") : "0").replace(/[^0-9.-]/g, "");
+    const total = Number(subTexto) || 0;
+
+    if (codigo || producto) {
+      filas.push({ codigo, producto, cantidad, total });
+    }
+  }
+
+  return filas;
+}
+
+async function guardarVentaDesdeNota(nota) {
+  const cliente = leerClienteDesdeModalNota(nota);
+  const orden = (nota && (nota.orden || nota.idOrden || nota.numeroOrden) || "").toString().trim() || ("WEB-" + Date.now());
+  const fecha = new Date().toISOString().slice(0, 10);
+
+  const itemsObj = Array.isArray(nota?.items)
+    ? nota.items
+    : Array.isArray(nota?.productos)
+      ? nota.productos
+      : Array.isArray(nota?.detalle)
+        ? nota.detalle
+        : [];
+
+  const filasModal = leerFilasDesdeModalNota();
+  const mapaPorCodigo = new Map(
+    filasModal
+      .filter((f) => f.codigo && f.producto)
+      .map((f) => [f.codigo.toUpperCase(), f.producto])
+  );
+
+  let filas = [];
+
+  if (itemsObj.length) {
+    filas = itemsObj.map((item, idx) => {
+      const cant = Math.abs(Number(item.cantidad ?? item.cant ?? 1)) || 1;
+      const pvp = Number(item.pvp ?? item.precio ?? 0) || 0;
+      const total = Number(item.subtotal ?? item.total ?? cant * pvp) || 0;
+      const codigo = (item.codigo || item.ref || item.sku || filasModal[idx]?.codigo || "").toString().trim();
+      const producto = (
+        item.nombre ||
+        item.titulo ||
+        item.producto ||
+        item.descripcion ||
+        mapaPorCodigo.get(codigo.toUpperCase()) ||
+        filasModal[idx]?.producto ||
+        ""
+      )
+        .toString()
+        .replace(/\s+/g, " ")
+        .trim();
+
+      return { codigo, producto, cantidad: cant, total };
+    });
+  } else {
+    filas = filasModal;
+  }
+
+  if (!filas.length) {
+    await enviarNotaASheets({
+      ...(nota || {}),
+      fecha,
+      tipo: "VENTA",
+      orden,
+      cliente,
+      ciudad: ""
+    });
+    alert("Venta enviada a Google Sheets.");
+    return;
+  }
+
+  for (const fila of filas) {
+    const nombreLimpio = (fila.producto || "").toString().trim();
+    await enviarNotaASheets({
+      fecha,
+      codigo: fila.codigo,
+      tipo: "VENTA",
+      cantidad: -fila.cantidad,
+      orden,
+      cliente,
+      ciudad: "",
+      total: fila.total,
+      producto: nombreLimpio,
+      nombreProducto: nombreLimpio
+    });
+  }
+
+  alert("Venta enviada a Google Sheets.");
+}
+</script>
