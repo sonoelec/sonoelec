@@ -632,9 +632,16 @@ label,
   }
 }
 
+@media (max-width: 768px) {
+  body.chat-modal-abierto .hablar-linea-pill,
+  body.chat-modal-abierto [id*="hablar"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
 
-
-    
+   
   </style>
 </head>
 <body id="top">
