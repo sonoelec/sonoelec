@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador de Fichas — Sonoelec</title>
+  <link rel="icon" type="image/png" href="https://github.com/sonoelec/sonoelec/blob/main/img/etiqueta-envios-sonoelec.png?raw=true" />
+  <style>
+    :root {
+      --vino: #780c21;
+      --vino-oscuro: #580818;
+      --vino-suave: #9a1530;
+      --fondo: #f4f5f7;
+      --texto: #1f2937;
+    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); }
+
+    .top {
+      position: sticky; top: 0; z-index: 10;
+      background: linear-gradient(90deg, var(--vino-oscuro), var(--vino-suave));
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      border-bottom: 3px solid var(--vino);
+    }
+    .marca {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: bold; font-size: 14px; white-space: nowrap; color: #fff;
+    }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 7px;
+      background: #ffffff; padding: 2px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border: 1px solid #f3d5dc;
+    }
+    .logo-box img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .top input {
+      flex: 1; min-width: 170px; padding: 9px 12px;
+      border: none; border-radius: 6px; font-size: 14px; color: #111827;
+    }
+    .top button {
+      padding: 9px 12px; border: none; border-radius: 6px;
+      cursor: pointer; font-weight: bold;
+      background: #ffffff; color: var(--vino);
+    }
+    .top button:hover { background: #fbe9ed; }
+
+    .layout { display: grid; grid-template-columns: 295px 1fr; height: calc(100vh - 60px); }
+    .lista { background: #fff; border-right: 1px solid #ddd; overflow-y: auto; }
+    .item {
+      padding: 10px 12px; border-bottom: 1px solid #eee;
+      cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    }
+    .item:hover, .item.activa { background: #fbe9ed; }
+    .ref { font-weight: bold; color: var(--vino); font-size: 13px; }
+    .nom { font-size: 13px; color: #333; }
+
+    .visor-wrap { display: flex; flex-direction: column; height: 100%; background: #1f2937; }
+    .barra-visor {
+      background: var(--vino); color: #fff; padding: 8px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px;
+      border-bottom: 1px solid var(--vino-oscuro);
+    }
+    .barra-visor a {
+      color: var(--vino); background: #fff; text-decoration: none;
+      padding: 6px 10px; border-radius: 5px; font-weight: bold; white-space: nowrap;
+    }
+    .barra-visor a:hover { background: #fbe9ed; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .vacio { padding: 16px; color: #6b7280; font-size: 13px; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; height: auto; }
+      .lista { max-height: 210px; }
+      iframe { height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="marca">
+      <div class="logo-box">
+        <img
+          src="https://github.com/sonoelec/sonoelec/blob/main/img/etiqueta-envios-sonoelec.png?raw=true"
+          alt="Logo Sonoelec"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <span>Fichas Sonoelec</span>
+    </div>
+    <input id="q" type="search" placeholder="Buscar ficha (ej: TPA3116, 1N4729A)..." autocomplete="off" />
+    <button type="button" id="btnBuscar">Buscar</button>
+    <button type="button" id="limpiar">Limpiar</button>
+  </div>
+
+  <div class="layout">
+    <div class="lista" id="lista"><div class="vacio">Cargando fichas...</div></div>
+    <div class="visor-wrap">
+      <div class="barra-visor">
+        <span id="tituloActual">Visor de ficha técnica</span>
+        <a id="abrirExt" href="https://sonoelec.github.io/sonoelec/ficha-web.html" target="_blank" rel="noopener">Abrir en pestaña</a>
+      </div>
+      <iframe id="visor" src="https://sonoelec.github.io/sonoelec/ficha-web.html"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const FICHA_BASE = 'https://sonoelec.github.io/sonoelec/ficha-web.html';
+    const qInput = document.getElementById('q');
+    const btnBuscar = document.getElementById('btnBuscar');
+    const btnLimpiar = document.getElementById('limpiar');
+    const listaEl = document.getElementById('lista');
+    const visorEl = document.getElementById('visor');
+    const tituloEl = document.getElementById('tituloActual');
+    const abrirExtEl = document.getElementById('abrirExt');
+
+    let fichas = [];
+
+    function extraerUrl(obj) {
+      const directa = (obj.ficha || obj.datasheet || obj.pdf || obj.url_ficha || obj.ficha_url || '').toString().trim();
+      if (directa) return directa;
+      const ref = (obj.ref || obj.codigo || obj.sku || obj.id || '').toString().trim();
+      return ref ? ${FICHA_BASE}?ref=${encodeURIComponent(ref)} : '';
+    }
+
+    function normalizar(data) {
+      const arr = Array.isArray(data) ? data : (data.productos || data.items || data.fichas || []);
+      return arr
+        .map(p => ({
+          ref: (p.ref || p.codigo || p.sku || p.id || '').toString().trim(),
+          nombre: (p.nombre || p.titulo || p.name || '').toString().trim(),
+          url: extraerUrl(p)
+        }))
+        .filter(x => x.url);
+    }
+
+    async function cargar() {
+      const fuentes = ['fichas.json', 'catalogo.json'];
+      for (const archivo of fuentes) {
+        try {
+          const r = await fetch(archivo + '?v=' + Date.now());
+          if (!r.ok) continue;
+          const d = await r.json();
+          const list = normalizar(d);
+          if (list.length) {
+            fichas = list;
+            break;
+          }
+        } catch (_) {}
+      }
+      render('');
+    }
+
+    function seleccionar(item, el) {
+      document.querySelectorAll('.item').forEach(n => n.classList.remove('activa'));
+      if (el) el.classList.add('activa');
+      tituloEl.textContent = (item.ref ? item.ref + ' — ' : '') + (item.nombre || 'Ficha técnica');
+      abrirExtEl.href = item.url;
+      visorEl.src = item.url;
+    }
+
+    function render(filtro) {
+      const t = (filtro || '').trim().toLowerCase();
+      const res = fichas.filter(x =>
+        !t || x.ref.toLowerCase().includes(t) || x.nombre.toLowerCase().includes(t)
+      );
+
+      if (!fichas.length) {
+        listaEl.innerHTML =
+          '<div class="vacio">No se encontraron JSON con fichas. Mostrando visor base.<br><br>' +
+          '<button type="button" onclick="document.getElementById(\'visor\').src=\'' + FICHA_BASE + '\'">Abrir ficha-web.html</button></div>';
+        return;
+      }
+      if (!res.length) {
+        listaEl.innerHTML = '<div class="vacio">Sin coincidencias para "' + filtro + '".</div>';
+        return;
+      }
+
+      listaEl.innerHTML = '';
+      res.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = '<span class="ref">' + (item.ref || 'REF') + '</span><span class="nom">' + (item.nombre || 'Ficha técnica') + '</span>';
+        div.addEventListener('click', () => seleccionar(item, div));
+        listaEl.appendChild(div);
+        if (idx === 0 && !t) seleccionar(item, div);
+      });
+    }
+
+    function ejecutarBusqueda() { render(qInput.value); }
+    btnBuscar.addEventListener('click', ejecutarBusqueda);
+    qInput.addEventListener('keydown', e => { if (e.key === 'Enter') ejecutarBusqueda(); });
+    qInput.addEventListener('input', e => render(e.target.value));
+    btnLimpiar.addEventListener('click', () => { qInput.value = ''; render(''); qInput.focus(); });
+
+    cargar();
+  </script>
+</body>
+</html>
