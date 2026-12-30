@@ -778,19 +778,23 @@ label,
     </div>
   </div>
 
-  <div class="chat-modal-backdrop" id="pvpCatalogoModal" onclick="if(event.target===this)cerrarPvpCatalogoModal()">
-    <div class="chat-modal-box">
-      <div class="chat-modal-head">
-        <span>Catálogo / Factura — Sonoelec</span>
-        <div class="chat-modal-actions">
-          <a class="chat-modal-ext" id="pvpModalExt" href="buscador-fichas.html" target="_blank" rel="noopener">Abrir</a>
-          <button class="chat-modal-close" type="button" onclick="cerrarPvpCatalogoModal()" aria-label="Cerrar">×</button>
-        </div>
+ <div class="chat-modal-backdrop" id="pvpCatalogoModal" onclick="if(event.target===this)cerrarPvpCatalogoModal()">
+  <div class="chat-modal-box">
+    <div class="chat-modal-head">
+      <span>Buscador de fichas — Sonoelec</span>
+      <div class="chat-modal-actions">
+        <a class="chat-modal-ext" id="pvpModalExt" href="buscador-fichas.html" target="_blank" rel="noopener">Abrir</a>
+        <button class="chat-modal-close" type="button" onclick="cerrarPvpCatalogoModal()" aria-label="Cerrar">×</button>
       </div>
-      <iframe class="chat-modal-frame" id="pvpModalFrame" src="" allow="clipboard-write"></iframe>
     </div>
+    <iframe class="chat-modal-frame" id="pvpModalFrame" src="buscador-fichas.html" allow="clipboard-write"></iframe>
   </div>
+</div>
 
+
+
+
+ 
   <div id="modalNota" style="display:none;position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.72);padding:12px;overflow-y:auto;">
   <div id="hojaVenta" style="max-width:640px;margin:8px auto;background:#fff;color:#111827;padding:16px;border-radius:12px;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7a1324;padding-bottom:8px;">
@@ -803,7 +807,7 @@ label,
       </div>
       <button type="button" onclick="cerrarNotaPVP()" style="background:#e5e7eb;color:#111827;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;">✕</button>
     </div>
-
+   
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;">
       <input id="cliNombre" type="text" placeholder="Cliente / Ciudad" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
       <input id="envioCosto" type="number" step="0.01" min="0" value="0" placeholder="Envío $" oninput="renderNotaPVP()" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;">
