@@ -48,17 +48,18 @@
     }
     .top button:hover { background: #fbe9ed; }
 
-    .layout { display: grid; grid-template-columns: 295px 1fr; height: calc(100vh - 60px); }
+    .layout { display: grid; grid-template-columns: 310px 1fr; height: calc(100vh - 60px); }
     .lista { background: #fff; border-right: 1px solid #ddd; overflow-y: auto; }
     .item {
       padding: 10px 12px; border-bottom: 1px solid #eee;
-      cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+      cursor: pointer; display: flex; flex-direction: column; gap: 3px;
     }
     .item:hover, .item.activa { background: #fbe9ed; }
-    .ref { font-weight: bold; color: var(--vino); font-size: 13px; }
-    .nom { font-size: 13px; color: #333; }
+    .cat { font-size: 11px; font-weight: bold; color: var(--vino); text-transform: uppercase; }
+    .nom { font-size: 13px; font-weight: bold; color: #111827; line-height: 1.3; }
+    .ref { font-size: 11px; color: #4b5563; line-height: 1.3; }
 
-    .visor-wrap { display: flex; flex-direction: column; height: 100%; background: #1f2937; }
+    .visor-wrap { display: flex; flex-direction: column; height: 100%; background: #0f172a; }
     .barra-visor {
       background: var(--vino); color: #fff; padding: 8px 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px;
@@ -69,11 +70,11 @@
       padding: 6px 10px; border-radius: 5px; font-weight: bold; white-space: nowrap;
     }
     .barra-visor a:hover { background: #fbe9ed; }
-    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    iframe { width: 100%; height: 100%; border: 0; background: #0f172a; }
     .vacio { padding: 16px; color: #6b7280; font-size: 13px; }
     @media (max-width: 720px) {
       .layout { grid-template-columns: 1fr; height: auto; }
-      .lista { max-height: 210px; }
+      .lista { max-height: 230px; }
       iframe { height: 65vh; }
     }
   </style>
@@ -90,7 +91,7 @@
       </div>
       <span>Fichas Sonoelec</span>
     </div>
-    <input id="q" type="search" placeholder="Buscar ficha (ej: TPA3116, 1N4729A)..." autocomplete="off" />
+    <input id="q" type="search" placeholder="Buscar ficha (ej: TPA3116, 24C02, SW133, XL6009)..." autocomplete="off" />
     <button type="button" id="btnBuscar">Buscar</button>
     <button type="button" id="limpiar">Limpiar</button>
   </div>
@@ -100,77 +101,88 @@
     <div class="visor-wrap">
       <div class="barra-visor">
         <span id="tituloActual">Visor de ficha técnica</span>
-        <a id="abrirExt" href="https://sonoelec.github.io/sonoelec/ficha-web.html" target="_blank" rel="noopener">Abrir en pestaña</a>
+        <a id="abrirExt" href="ficha-web.html" target="_blank" rel="noopener">Abrir en pestaña</a>
       </div>
-      <iframe id="visor" src="https://sonoelec.github.io/sonoelec/ficha-web.html"></iframe>
+      <iframe id="visor" src="about:blank"></iframe>
     </div>
   </div>
 
   <script>
-    const FICHA_BASE = 'https://sonoelec.github.io/sonoelec/ficha-web.html';
-    const qInput = document.getElementById('q');
-    const btnBuscar = document.getElementById('btnBuscar');
-    const btnLimpiar = document.getElementById('limpiar');
-    const listaEl = document.getElementById('lista');
-    const visorEl = document.getElementById('visor');
-    const tituloEl = document.getElementById('tituloActual');
-    const abrirExtEl = document.getElementById('abrirExt');
+    const FICHA_BASE = "https://sonoelec.github.io/sonoelec/ficha-web.html";
+    const CATALOGO_URLS = [
+      "catalogo.json",
+      "https://raw.githubusercontent.com/sonoelec/sonoelec/main/catalogo.json"
+    ];
+
+    const qInput = document.getElementById("q");
+    const btnBuscar = document.getElementById("btnBuscar");
+    const btnLimpiar = document.getElementById("limpiar");
+    const listaEl = document.getElementById("lista");
+    const visorEl = document.getElementById("visor");
+    const tituloEl = document.getElementById("tituloActual");
+    const abrirExtEl = document.getElementById("abrirExt");
 
     let fichas = [];
 
-    function extraerUrl(obj) {
-      const directa = (obj.ficha || obj.datasheet || obj.pdf || obj.url_ficha || obj.ficha_url || '').toString().trim();
-      if (directa) return directa;
-      const ref = (obj.ref || obj.codigo || obj.sku || obj.id || '').toString().trim();
-      return ref ? ${FICHA_BASE}?ref=${encodeURIComponent(ref)} : '';
-    }
-
-    function normalizar(data) {
-      const arr = Array.isArray(data) ? data : (data.productos || data.items || data.fichas || []);
-      return arr
-        .map(p => ({
-          ref: (p.ref || p.codigo || p.sku || p.id || '').toString().trim(),
-          nombre: (p.nombre || p.titulo || p.name || '').toString().trim(),
-          url: extraerUrl(p)
-        }))
-        .filter(x => x.url);
+    function normId(valor) {
+      return String(valor || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
     }
 
     async function cargar() {
-      const fuentes = ['fichas.json', 'catalogo.json'];
-      for (const archivo of fuentes) {
+      const bust = "?v=" + Date.now();
+      for (const base of CATALOGO_URLS) {
         try {
-          const r = await fetch(archivo + '?v=' + Date.now());
+          const r = await fetch(base + bust, { cache: "no-store" });
           if (!r.ok) continue;
           const d = await r.json();
-          const list = normalizar(d);
-          if (list.length) {
-            fichas = list;
+          const arr = Array.isArray(d.productos) ? d.productos : [];
+          if (arr.length) {
+            fichas = arr
+              .filter(p => p && p.nombre && p.categoria !== "Página principal")
+              .map(p => {
+                const idSlug = normId(p.id || p.nombre);
+                return {
+                  id: idSlug,
+                  nombre: String(p.nombre || "").trim(),
+                  categoria: String(p.categoria || "Catálogo").trim(),
+                  ref: String(p.ref || "").trim(),
+                  url: FICHA_BASE + "?id=" + encodeURIComponent(idSlug)
+                };
+              });
             break;
           }
-        } catch (_) {}
+        } catch (err) {
+          console.error("Error cargando " + base, err);
+        }
       }
-      render('');
+      render("");
     }
 
     function seleccionar(item, el) {
-      document.querySelectorAll('.item').forEach(n => n.classList.remove('activa'));
-      if (el) el.classList.add('activa');
-      tituloEl.textContent = (item.ref ? item.ref + ' — ' : '') + (item.nombre || 'Ficha técnica');
+      document.querySelectorAll(".item").forEach(n => n.classList.remove("activa"));
+      if (el) el.classList.add("activa");
+      tituloEl.textContent = item.nombre;
       abrirExtEl.href = item.url;
       visorEl.src = item.url;
     }
 
     function render(filtro) {
-      const t = (filtro || '').trim().toLowerCase();
+      const t = (filtro || "").trim().toLowerCase();
       const res = fichas.filter(x =>
-        !t || x.ref.toLowerCase().includes(t) || x.nombre.toLowerCase().includes(t)
+        !t ||
+        x.nombre.toLowerCase().includes(t) ||
+        x.categoria.toLowerCase().includes(t) ||
+        x.ref.toLowerCase().includes(t) ||
+        x.id.includes(normId(t))
       );
 
       if (!fichas.length) {
-        listaEl.innerHTML =
-          '<div class="vacio">No se encontraron JSON con fichas. Mostrando visor base.<br><br>' +
-          '<button type="button" onclick="document.getElementById(\'visor\').src=\'' + FICHA_BASE + '\'">Abrir ficha-web.html</button></div>';
+        listaEl.innerHTML = '<div class="vacio">No se pudo cargar catalogo.json.</div>';
         return;
       }
       if (!res.length) {
@@ -178,22 +190,34 @@
         return;
       }
 
-      listaEl.innerHTML = '';
+      listaEl.innerHTML = "";
       res.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = 'item';
-        div.innerHTML = '<span class="ref">' + (item.ref || 'REF') + '</span><span class="nom">' + (item.nombre || 'Ficha técnica') + '</span>';
-        div.addEventListener('click', () => seleccionar(item, div));
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML =
+          '<span class="cat">' + item.categoria + '</span>' +
+          '<span class="nom">' + item.nombre + '</span>' +
+          (item.ref ? '<span class="ref">' + item.ref.slice(0, 90) + '</span>' : "");
+        div.addEventListener("click", () => seleccionar(item, div));
         listaEl.appendChild(div);
-        if (idx === 0 && !t) seleccionar(item, div);
+        if (idx === 0) seleccionar(item, div);
       });
     }
 
-    function ejecutarBusqueda() { render(qInput.value); }
-    btnBuscar.addEventListener('click', ejecutarBusqueda);
-    qInput.addEventListener('keydown', e => { if (e.key === 'Enter') ejecutarBusqueda(); });
-    qInput.addEventListener('input', e => render(e.target.value));
-    btnLimpiar.addEventListener('click', () => { qInput.value = ''; render(''); qInput.focus(); });
+    function ejecutarBusqueda() {
+      render(qInput.value);
+    }
+
+    btnBuscar.addEventListener("click", ejecutarBusqueda);
+    qInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") ejecutarBusqueda();
+    });
+    qInput.addEventListener("input", e => render(e.target.value));
+    btnLimpiar.addEventListener("click", () => {
+      qInput.value = "";
+      render("");
+      qInput.focus();
+    });
 
     cargar();
   </script>
