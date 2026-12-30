@@ -639,6 +639,13 @@ label,
     visibility: hidden !important;
     pointer-events: none !important;
   }
+
+  body:not(.chat-modal-abierto) #btnHablarLinea,
+  body:not(.chat-modal-abierto) .float-chat {
+    display: inline-flex;
+    visibility: visible;
+    pointer-events: auto;
+  }
 }
 
    
@@ -1813,7 +1820,14 @@ label,
       var frame = document.getElementById("chatFrame");
       if (modal) modal.classList.remove("open");
          document.body.classList.remove("chat-modal-abierto");
-     
+
+var btnChat = document.getElementById("btnHablarLinea");
+  if (btnChat) {
+    btnChat.style.removeProperty("display");
+    btnChat.style.removeProperty("visibility");
+    btnChat.style.removeProperty("pointer-events");
+  }
+    
       if (frame) {
         frame.dataset.tawkOk = "0";
         frame.src = "about:blank";
