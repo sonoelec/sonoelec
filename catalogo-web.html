@@ -1781,6 +1781,7 @@ label,
 
       if (ext) ext.href = url;
       if (modal) modal.classList.add("open");
+         document.body.classList.add("chat-modal-abierto");   
       if (!frame) return;
 
       clearTimeout(window.__chatKickTimer);
