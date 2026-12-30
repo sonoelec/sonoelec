@@ -1812,6 +1812,8 @@ label,
       var modal = document.getElementById("chatModal");
       var frame = document.getElementById("chatFrame");
       if (modal) modal.classList.remove("open");
+         document.body.classList.remove("chat-modal-abierto");
+     
       if (frame) {
         frame.dataset.tawkOk = "0";
         frame.src = "about:blank";
