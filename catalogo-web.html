@@ -1247,7 +1247,7 @@ label,
       var modal = document.getElementById("pvpCatalogoModal");
       var frame = document.getElementById("pvpModalFrame");
       var ext = document.getElementById("pvpModalExt");
-      var url = urlDestino || ((window.CATALOGO_DATA && window.CATALOGO_DATA.urlCatalogoFactura) || URL_CATALOGO_FACTURA);
+      var url = urlDestino || "buscador-fichas.html";
       if (ext) ext.href = url;
       if (frame) frame.src = url;
       if (modal) modal.classList.add("open");
