@@ -2869,4 +2869,45 @@ async function guardarVentaDesdeNota(nota) {
 
   alert("Venta enviada a Google Sheets.");
 }
+
+(function () {
+  var ultimoY = window.scrollY || window.pageYOffset || 0;
+  var ticking = false;
+
+  function actualizarVisibilidadScroll() {
+    ticking = false;
+    if (window.innerWidth > 768) {
+      document.body.classList.remove("scroll-ocultar-chat");
+      return;
+    }
+    if (document.body.classList.contains("chat-modal-abierto")) {
+      return;
+    }
+
+    var actualY = window.scrollY || window.pageYOffset || 0;
+    var delta = actualY - ultimoY;
+
+    if (actualY <= 40) {
+      document.body.classList.remove("scroll-ocultar-chat");
+    } else if (delta > 18 && actualY > 80) {
+      document.body.classList.add("scroll-ocultar-chat");
+    } else if (delta < -14) {
+      document.body.classList.remove("scroll-ocultar-chat");
+    }
+
+    ultimoY = actualY;
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        window.requestAnimationFrame(actualizarVisibilidadScroll);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+})();
+   
 </script>
