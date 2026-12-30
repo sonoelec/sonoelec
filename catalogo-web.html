@@ -633,18 +633,24 @@ label,
 }
 
 @media (max-width: 768px) {
+  #btnHablarLinea,
+  .float-chat {
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  body.scroll-ocultar-chat #btnHablarLinea,
+  body.scroll-ocultar-chat .float-chat {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+    pointer-events: none;
+  }
+
   body.chat-modal-abierto #btnHablarLinea,
   body.chat-modal-abierto .float-chat {
     display: none !important;
     visibility: hidden !important;
+    opacity: 0 !important;
     pointer-events: none !important;
-  }
-
-  body:not(.chat-modal-abierto) #btnHablarLinea,
-  body:not(.chat-modal-abierto) .float-chat {
-    display: inline-flex;
-    visibility: visible;
-    pointer-events: auto;
   }
 }
 
