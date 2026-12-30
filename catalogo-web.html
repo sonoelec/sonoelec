@@ -635,14 +635,14 @@ label,
 @media (max-width: 768px) {
   #btnHablarLinea,
   .float-chat {
-    transition: transform 0.22s ease, opacity 0.22s ease;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
   }
 
   body.scroll-ocultar-chat #btnHablarLinea,
   body.scroll-ocultar-chat .float-chat {
-    opacity: 0;
-    transform: translateY(24px) scale(0.95);
-    pointer-events: none;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   body.chat-modal-abierto #btnHablarLinea,
@@ -2874,40 +2874,46 @@ async function guardarVentaDesdeNota(nota) {
   var ultimoY = window.scrollY || window.pageYOffset || 0;
   var ticking = false;
 
-  function actualizarVisibilidadScroll() {
+  function leerScroll() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var docEl = document.scrollingElement || document.documentElement;
+    if (docEl && docEl.scrollTop > y) y = docEl.scrollTop;
+    return y;
+  }
+
+  function actualizarScrollChat() {
     ticking = false;
-    if (window.innerWidth > 768) {
-      document.body.classList.remove("scroll-ocultar-chat");
-      return;
-    }
-    if (document.body.classList.contains("chat-modal-abierto")) {
+    var body = document.body;
+    if (!body) return;
+
+    if (window.innerWidth > 768 || body.classList.contains("chat-modal-abierto")) {
+      body.classList.remove("scroll-ocultar-chat");
       return;
     }
 
-    var actualY = window.scrollY || window.pageYOffset || 0;
+    var btn = document.getElementById("btnHablarLinea");
+    if (btn && btn.classList.contains("dragging")) return;
+
+    var actualY = leerScroll();
     var delta = actualY - ultimoY;
 
-    if (actualY <= 40) {
-      document.body.classList.remove("scroll-ocultar-chat");
-    } else if (delta > 18 && actualY > 80) {
-      document.body.classList.add("scroll-ocultar-chat");
-    } else if (delta < -14) {
-      document.body.classList.remove("scroll-ocultar-chat");
+    if (actualY <= 35) {
+      body.classList.remove("scroll-ocultar-chat");
+    } else if (delta > 12 && actualY > 65) {
+      body.classList.add("scroll-ocultar-chat");
+    } else if (delta < -10) {
+      body.classList.remove("scroll-ocultar-chat");
     }
 
     ultimoY = actualY;
   }
 
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!ticking) {
-        window.requestAnimationFrame(actualizarVisibilidadScroll);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(actualizarScrollChat);
+      ticking = true;
+    }
+  }, { passive: true });
 })();
    
 </script>
