@@ -2,7 +2,7 @@
   "waNumero": "593979917676",
   "fondoPorDefecto": "fondo_sonoelec.jpg",
   "urlDescarga": "https://drive.google.com/file/d/1K3vWSLTRz6Pf7QprOkhf9HHJ87kLG29f/view?usp=sharing",
-  "badgeBanner": "Componentes • Audio • Repuestos",
+  "badgeBanner": "Componentes • Audio • Repuestos\nEnvios a Todo el Ecuador",
   "badgeAnimar": true,
   "tituloBienvenida": "Bienvenidos a Sonoelec",
   "lineasBienvenida": [
@@ -24,7 +24,7 @@
     ],
     "modoCarrusel": "auto",
     "intervaloCarrusel": 3500,
-    "badge": "Componentes • Audio • Repuestos",
+    "badge": "Componentes • Audio • Repuestos\nEnvios a Todo el Ecuador",
     "badgeAnimar": true
   },
   "bannersSeccion": {
@@ -40,7 +40,7 @@
       ],
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500,
-      "badge": "Componentes • Audio • Repuestos",
+      "badge": "Componentes • Audio • Repuestos\nEnvios a Todo el Ecuador",
       "badgeAnimar": true
     },
     "Rastreo de Envíos": {
