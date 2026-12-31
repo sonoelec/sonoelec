@@ -61,6 +61,7 @@
       font-size: 14px; outline: none; text-align: center;
     }
 
+
     /* Fondo oscuro detrás del menú vertical flotante */
     .menu-backdrop {
       display: none;
@@ -553,6 +554,40 @@
     }
 
 
+/* 1) Mantener "Hablar en línea" debajo de menús y modales */
+#btnHablarLinea,
+.btn-hablar-linea,
+.hablar-en-linea {
+  z-index: 900 !important;
+}
+
+/* 2) Ocultar "Hablar en línea" cuando el menú o panel está abierto */
+body.menu-abierto #btnHablarLinea,
+body.menu-open #btnHablarLinea,
+body.drawer-open #btnHablarLinea,
+body.nav-open #btnHablarLinea,
+body.modal-open #btnHablarLinea,
+body.menu-abierto .btn-hablar-linea,
+body.menu-open .btn-hablar-linea,
+body.drawer-open .btn-hablar-linea,
+body.nav-open .btn-hablar-linea,
+body.modal-open .btn-hablar-linea,
+body.menu-abierto .hablar-en-linea,
+body.menu-open .hablar-en-linea,
+body.drawer-open .hablar-en-linea,
+body.nav-open .hablar-en-linea,
+body.modal-open .hablar-en-linea,
+#menuLateral.abierto ~ #btnHablarLinea,
+#drawerCategorias.open ~ #btnHablarLinea,
+.menu-lateral.activo ~ #btnHablarLinea,
+.overlay.activo ~ #btnHablarLinea {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+
 /* === MULTILÍNEA LIMPIA EN TODAS LAS SECCIONES === */
 section,
 main,
@@ -604,6 +639,454 @@ label,
   row-gap: 6px;
 }
 
+   /* Sin .top-aviso: arranca directo en el encabezado vino tinto */
+    .navbar {
+      position: relative;
+      background: #7d152b;
+      color: #fff;
+      padding: clamp(10px, 2vw, 15px) clamp(12px, 3vw, 22px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 40;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.8vw, 12px);
+      font-size: clamp(17px, 4vw, 23px);
+      font-weight: bold;
+      letter-spacing: 0.9px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: clamp(30px, 6.5vw, 40px);
+      height: clamp(30px, 6.5vw, 40px);
+      border-radius: 50%;
+      background: #fff;
+      color: #7d152b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 2.8vw, 15px);
+      font-weight: 900;
+    }
+
+    .nav-derecha {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2.5vw, 22px);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(10px, 2.2vw, 20px);
+      font-size: clamp(12px, 2.8vw, 15px);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      opacity: 0.94;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-expanded="true"] {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .btn-lupa {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      width: clamp(36px, 8vw, 42px);
+      height: clamp(36px, 8vw, 42px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Buscador desplegable encima de la barra */
+    .search-overlay {
+      position: absolute;
+      inset: 0;
+      background: #681023;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .search-overlay.activa {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 8px 5px 16px;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      font-size: clamp(13px, 3.2vw, 15px);
+      color: #222;
+      background: transparent;
+    }
+
+    .btn-buscar-accion {
+      background: #9e1b32;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .btn-cerrar {
+      background: transparent;
+      border: none;
+      color: #555;
+      font-size: 18px;
+      font-weight: bold;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+
+/* === ESTILO GENERAL (PC y celular) === */
+.hero-content {
+  max-width: 460px !important;
+}
+
+
+/* === BARRA DE BÚSQUEDA FLOTANTE SOBRE EL BANNER === */
+.barra-flotante-hero {
+  position: relative;
+  z-index: 25; /* Por encima de .hero-banner (z-index 4), debajo de modales/menús */
+  max-width: 760px;
+  margin: -18px auto 12px; /* Se monta un poco encima del borde del banner */
+  padding: 6px 10px 6px 16px;
+  background: #ffffff;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barra-flotante-hero input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  color: #111827;
+}
+
+.barra-flotante-hero .btn-buscar-hero {
+  background: var(--vino, #7d152b);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+
+
+/* Juntar "Electrónica y Componentes" y la foto del banner */
+#heroBanner .hero-inner,
+#heroBanner .hero-container,
+#heroBanner .hero-grid,
+#heroBanner .banner-contenido,
+.hero-banner .hero-inner,
+.hero-banner .hero-container,
+.hero-banner .hero-grid {
+  max-width: 980px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 36px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+/* Evitar que el texto se pegue a la esquina izquierda */
+#heroBanner .hero-text,
+#heroBanner .hero-content,
+.hero-banner .hero-text,
+.hero-banner .hero-content {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 520px !important;
+}
+
+/* Evitar que la foto se pegue a la esquina derecha */
+#heroBanner .hero-media,
+#heroBanner .hero-card,
+#heroBanner .banner-foto,
+#heroBanner img:not(.logo),
+.hero-banner .hero-media,
+.hero-banner .hero-card {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+/* En pantallas pequeñas: apilar centrado */
+@media (max-width: 768px) {
+  #heroBanner .hero-inner,
+  #heroBanner .hero-container,
+  #heroBanner .hero-grid,
+  #heroBanner .banner-contenido,
+  .hero-banner .hero-inner,
+  .hero-banner .hero-container,
+  .hero-banner .hero-grid {
+    flex-direction: column !important;
+    gap: 14px !important;
+    text-align: center !important;
+  }
+}
+
+
+
+
+
+
+/* Fuerza máxima para la pastilla */
+html body section#heroBanner #heroBadge,
+html body .hero-banner .hero-badge,
+html body #heroBadge {
+  font-size: 15px !important;
+  padding: 7px 16px !important;
+  line-height: 1.2 !important;
+  min-height: 0 !important;
+  margin-bottom: 6px !important;
+  border-radius: 999px !important;
+  width: fit-content !important;
+  display: inline-flex !important;
+  background: linear-gradient(135deg, #6d1424 0%, #4b0c18 100%) !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+  html body section#heroBanner #heroBadge,
+  html body .hero-banner .hero-badge,
+  html body #heroBadge {
+    font-size: 12px !important;
+    padding: 3px 10px !important;
+    min-height: 0 !important;
+  }
+}
+
+
+
+/* Pastilla exacta del banner de Sonoelec */
+#heroBadge,
+.hero-banner .hero-badge,
+.hero-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 18px !important;
+  border-radius: 999px !important;
+  background: rgba(45, 38, 48, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  color: #f9fafb !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 1rem !important; /* Un poquito más grande */
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1.2 !important;
+  margin-bottom: 12px !important;
+  white-space: nowrap !important;
+  width: fit-content !important;
+}
+
+@media (max-width: 600px) {
+  #heroBadge,
+  .hero-banner .hero-badge,
+  .hero-badge {
+    font-size: 0.92rem !important;
+    padding: 5px 15px !important;
+  }
+}
+
+
+/* Título principal partido en 2 líneas, letra limpia y moderna */
+.hero-title,
+.hero-banner h1,
+.banner-hero h1,
+.hero h1,
+[class*="hero"] h1,
+[class*="banner"] h1 {
+  margin: 0 0 10px 0 !important;
+  max-width: 13ch !important;
+  color: #ffffff !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 1.85rem !important;
+  font-weight: 500 !important; /* Cámbialo a 400 si la quieres más fina */
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Subtítulo / descripción */
+.hero-subtitle,
+.hero p,
+[class*="hero"] p {
+  margin: 0 !important;
+  max-width: 38ch !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 0.88rem !important;
+  font-weight: 300 !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+/* === AJUSTE EXACTO PARA CELULAR (pantallas hasta 600px) === */
+@media (max-width: 600px) {
+  .hero-content {
+    max-width: 100% !important;
+  }
+
+  .hero-pill,
+  .banner-pill,
+  .badge-envios {
+    font-size: 0.72rem !important;
+    padding: 4px 12px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .hero-title,
+  .hero-banner h1,
+  .banner-hero h1,
+  .hero h1,
+  [class*="hero"] h1,
+  [class*="banner"] h1 {
+    font-size: 1.45rem !important;
+    line-height: 1.1 !important;
+    max-width: 12ch !important;
+    margin-bottom: 8px !important;
+  }
+
+  .hero-subtitle,
+  .hero p,
+  [class*="hero"] p {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    max-width: 30ch !important;
+  }
+}
+
+
+
+
+
+
+
+/* Título partido en dos líneas y tamaño controlado */
+.hero-content {
+  max-width: 520px !important;
+}
+
+.hero-title {
+  margin: 0 0 12px 0 !important;
+  max-width: 14ch !important; /* Fuerza a que se parta en 2 líneas */
+  color: #ffffff !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.01em !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Texto de abajo en 2 líneas limpias */
+.hero-subtitle {
+  margin: 0 !important;
+  max-width: 56ch !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: clamp(0.92rem, 1.2vw, 1.08rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+
+
+
+/* Pastilla del banner: estática por defecto */
+#heroBadge,
+.hero-banner .hero-badge,
+.hero-badge {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Animada solo cuando control_catalogo.html / catalogo.json lo activa */
+#heroBadge.badge-animar,
+.hero-banner .hero-badge.badge-animar,
+.hero-badge.badge-animar {
+  animation: sonoelecBadgeFlotar 2.2s ease-in-out infinite !important;
+}
+
+@keyframes sonoelecBadgeFlotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+
 /* Mantener en 1 línea solo el botón flotante y contadores cortos */
 #btnHablarLinea,
 #txtHablarLinea,
@@ -654,7 +1137,9 @@ label,
   }
 }
 
-   
+
+
+    
   </style>
 </head>
 <body id="top">
@@ -676,7 +1161,7 @@ label,
 
   <aside class="menu-drawer" id="menuDrawer" aria-label="Categorías">
     <div class="menu-head">
-      <div class="menu-sub">Envíos a todo el Ecuador</div>
+      <div class="menu-sub">Componentes • Audio • Repuestosr</div>
       <button class="menu-close" type="button" onclick="cerrarMenu()" aria-label="Cerrar menú">×</button>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
@@ -684,7 +1169,7 @@ label,
 
   <section class="hero-banner" id="heroBanner">
     <img class="hero-bg" id="heroBg" src="https://raw.githubusercontent.com/sonoelec/sonoelec/bef0847ee5a566e56b390e6fd9a0911ff30873a5/img/baner-web.jpg" alt="Banner Sonoelec" onerror="this.style.display='none'">
-    <div class="hero-badge" id="heroBadge">Envíos a todo el Ecuador</div>
+    <div class="hero-badge" id="heroBadge">Componentes • Audio • Repuestos</div>
     <div class="hero-caption">
       <div class="hero-title" id="slideTitle">Electrónica y Componentes</div>
       <div class="hero-subtitle" id="slideSubtitle"></div>
@@ -2009,7 +2494,7 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
       }).join("");
     }
 
-    function compartirPagina() {
+   function compartirPagina() {
       var enlace = (window.location.protocol === "file:")
         ? "https://sonoelec.github.io/sonoelec/catalogo-web.html"
         : window.location.href;
@@ -2031,16 +2516,34 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
         }));
       }
 
-      var claveBanner = vistaRastreoActiva ? "Rastreo de Envíos" : seccionActual;
-      var banners = data.bannersSeccion || data.banners || {};
-      var ban = buscarPorClaveNormalizada(banners, claveBanner);
-      if (!ban && !vistaRastreoActiva) ban = banners["Página principal"] || data.bannerOverlay || null;
+      var vistaActiva = (typeof vistaRastreoActiva !== "undefined") ? Boolean(vistaRastreoActiva) : false;
+      var seccionAct = (typeof seccionActual !== "undefined" && seccionActual) ? seccionActual : "Página principal";
+      var claveBanner = vistaActiva ? "Rastreo de Envíos" : seccionAct;
+      var bannersObj = data.bannersSeccion || data.banners || {};
+      var ban = (typeof buscarPorClaveNormalizada === "function")
+        ? buscarPorClaveNormalizada(bannersObj, claveBanner)
+        : (bannersObj && bannersObj[claveBanner]) || null;
+      if (!ban && !vistaActiva && bannersObj) {
+        ban = bannersObj["Página principal"] || data.bannerOverlay || null;
+      }
 
       var badgeEl = document.getElementById("heroBadge");
       if (badgeEl) {
-        badgeEl.textContent = vistaRastreoActiva
+        var banActual = (typeof ban !== "undefined" && ban) ? ban : null;
+        var dataActual = (typeof data !== "undefined" && data) ? data : null;
+        var textoBadge = vistaActiva
           ? "Envíos Ecuador"
-          : ((ban && (ban.badge || ban.etiqueta)) || data.badgeBanner || "Envíos a todo el Ecuador");
+          : ((banActual && (banActual.badge || banActual.etiqueta)) || (dataActual && dataActual.badgeBanner) || "");
+
+        badgeEl.textContent = textoBadge;
+        badgeEl.style.display = textoBadge ? "inline-flex" : "none";
+
+        var rawAnimar = (banActual && (banActual.badgeAnimar !== undefined ? banActual.badgeAnimar : banActual.badgeMover));
+        if (rawAnimar === undefined && dataActual) {
+          rawAnimar = (dataActual.badgeAnimar !== undefined ? dataActual.badgeAnimar : (dataActual.badgeMover !== undefined ? dataActual.badgeMover : dataActual.moverBadge));
+        }
+        var moverBadge = (rawAnimar === true || rawAnimar === "true" || rawAnimar === 1 || rawAnimar === "1");
+        badgeEl.classList.toggle("badge-animar", moverBadge);
       }
 
       var bgBanner = document.getElementById("heroBg") || document.querySelector(".hero-bg");
@@ -2057,7 +2560,7 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
       }
 
       var tituloBan = (ban && (ban.titulo || ban.texto)) || claveBanner;
-      var subtituloBan = vistaRastreoActiva ? "" : ((ban && (ban.subtitulo || ban.descripcion)) || "");
+      var subtituloBan = vistaActiva ? "" : ((ban && (ban.subtitulo || ban.descripcion)) || "");
 
       if (imgsBanner.length) {
         SLIDES = imgsBanner.map(function(u) {
@@ -2067,7 +2570,7 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
         SLIDES = [{
           titulo: tituloBan,
           subtitulo: subtituloBan,
-          img: vistaRastreoActiva ? ENVIOS_IMG : LOGO_URL,
+          img: vistaActiva ? ENVIOS_IMG : LOGO_URL,
           fullbleed: false
         }];
       }
@@ -2096,7 +2599,7 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
       var urlDesc = data.urlDescargas || data.urlDescarga;
       if (btnDesc && urlDesc) btnDesc.href = urlDesc;
 
-      actualizarIntroSeccion(seccionActual, data);
+      actualizarIntroSeccion(seccionAct, data);
       renderMenu();
       renderGrid();
     }
@@ -2116,15 +2619,15 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
           }
         })
         .catch(function() {});
-    })();                          
+    })();
 
-  (function hacerBotonMovible() {
+    (function hacerBotonMovible() {
       var btn = document.getElementById("btnHablarLinea");
       if (!btn) return;
 
       var IMG_URL = "https://github.com/sonoelec/sonoelec/blob/main/img/hablar-en-linea.png?raw=true";
 
-    // Fuerza estructura: círculo verde con ícono SE + texto (sin puntito suelto)
+      // Fuerza estructura: círculo verde con ícono SE + texto (sin puntito suelto)
       btn.querySelectorAll(".dot-live, #wrapIconoSonoelec, #dotCornerSonoelec").forEach(function(el) {
         el.remove();
       });
@@ -2143,7 +2646,7 @@ if (!SECCIONES.some(function(s) { return norm(s) === "consulta pvp"; })) {
         var badge = document.createElement("span");
         badge.id = "seFallbackBadge";
         badge.textContent = "SE";
-        badge.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:38px;height:28px;min-width:88px;border-radius:50%;background:#16a34a;color:#ffffff;font-weight:900;font-size:11px;box-shadow:0 0 0 2px #22c55e;flex:0 0 auto;";
+        badge.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:38px;height:28px;min-width:30px;border-radius:50%;background:#16a34a;color:#ffffff;font-weight:900;font-size:11px;box-shadow:0 0 0 2px #22c55e;flex:0 0 auto;";
         img.replaceWith(badge);
       };
 
@@ -2916,4 +3419,198 @@ async function guardarVentaDesdeNota(nota) {
   }, { passive: true });
 })();
    
+</script>
+
+
+<style id="sonoelecHeroBadgeStyle">
+  #heroBanner #heroBadge,
+  .hero #heroBadge,
+  #heroBadge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    padding: 10px 22px !important;
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #6d1424 0%, #4b0c18 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 6px 18px rgba(40, 5, 12, 0.45) !important;
+    transition: opacity 0.25s ease, transform 0.25s ease !important;
+  }
+  #heroBadge.badge-oculto {
+    opacity: 0 !important;
+    transform: translateY(-5px) !important;
+  }
+  #heroBadge.badge-animar {
+    animation: badgeRespiro 3s ease-in-out infinite !important;
+  }
+  @keyframes badgeRespiro {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.03); }
+  }
+  @media (max-width: 600px) {
+    #heroBanner #heroBadge,
+    .hero #heroBadge,
+    #heroBadge {
+      min-height: 8px !important;
+      padding: 3px 10px !important;
+      font-size: 0.5px !important;
+    }
+  }
+</style>
+<script id="sonoelecHeroBadgeScript">
+  (function () {
+    var FALLBACK_FRASES = ["Envios a Todo el Ecuador", "audio y video"];
+    var _frases = [];
+    var _idx = 0;
+    var _timer = null;
+    var _timeout = null;
+
+    function partirFrases(raw) {
+      var texto = String(raw || "").trim();
+      if (!texto) return [];
+      var partes = texto
+        .split(/\\r?\\n|\r?\n|\s*\|\s*/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      if (partes.length > 1) return partes;
+      var m = texto.match(/^(.?ecuador)\s+(audio\s+y\s+video.)$/i);
+      return m ? [m[1].trim(), m[2].trim()] : partes;
+    }
+
+    function leerConfig(data) {
+      var d = data || window._sonoelecUltimoJson || window.CATALOGO_DATA || {};
+      var ban = d.bannerOverlay || {};
+      var raw = d.badgeBanner || ban.badge || "";
+      var animar = (d.badgeAnimar !== undefined ? d.badgeAnimar : ban.badgeAnimar);
+      if (animar === undefined) animar = true;
+
+      var frases = partirFrases(raw);
+      if (frases.length <= 1) {
+        var actual = partirFrases(document.getElementById("heroBadge")?.textContent || "");
+        frases = actual.length > 1 ? actual : FALLBACK_FRASES.slice();
+      }
+      return { frases: frases, animar: Boolean(animar) };
+    }
+
+    function pintar(frase, animar) {
+      var el = document.getElementById("heroBadge");
+      if (!el) return;
+      el.textContent = frase;
+      el.classList.remove("badge-oculto");
+      el.classList.toggle("badge-animar", animar);
+    }
+
+    function arrancar(data) {
+      if (data) window._sonoelecUltimoJson = data;
+      var el = document.getElementById("heroBadge");
+      if (!el) return;
+
+      var cfg = leerConfig(data);
+      _frases = cfg.frases;
+      _idx = 0;
+
+      if (_timer) clearInterval(_timer);
+      if (_timeout) clearTimeout(_timeout);
+
+      pintar(_frases[0], cfg.animar);
+
+      if (cfg.animar && _frases.length > 1) {
+        _timer = setInterval(function () {
+          var nodo = document.getElementById("heroBadge");
+          if (!nodo) return;
+          _idx = (_idx + 1) % _frases.length;
+          nodo.classList.add("badge-oculto");
+          _timeout = setTimeout(function () {
+            pintar(_frases[_idx], true);
+          }, 260);
+        }, 3200);
+      }
+    }
+
+    var origFetch = window.fetch;
+    if (origFetch && !window._sonoelecFetchPatched) {
+      window._sonoelecFetchPatched = true;
+      window.fetch = function () {
+        var req = arguments[0];
+        var url = (req && req.url) ? req.url : String(req || "");
+        return origFetch.apply(this, arguments).then(function (res) {
+          if (url.indexOf("catalogo.json") !== -1) {
+            res.clone().json().then(function (json) {
+              arrancar(json);
+            }).catch(function () {});
+          }
+          return res;
+        });
+      };
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { arrancar(); });
+    } else {
+      arrancar();
+    }
+    window.addEventListener("load", function () { arrancar(); });
+    setTimeout(function () { arrancar(); }, 1200);
+  })();
+</script>
+
+
+
+
+<style id="sonoelec-barra-junto-lupa">
+  /* Sube la barra de búsqueda a la fila de la lupa (a su izquierda) */
+  input[placeholder*="Buscar producto" i],
+  input[placeholder*="Buscar" i],
+  .search-box,
+  #searchDrawer,
+  .search-drawer {
+    position: fixed !important;
+    top: 14px !important;
+    right: 78px !important; /* Espacio libre para la lupa */
+    left: auto !important;
+    width: min(360px, calc(100vw - 230px)) !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    transform: none !important;
+    z-index: 45 !important; /* Encima de .navbar (40), debajo de modales (70+) */
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  /* Evita que el texto inicial quede tapado por la barra fija */
+  body {
+    padding-top: 0 !important;
+  }
+
+  /* En pantallas angostas, achica un poco para no chocar con SONOELEC ni la lupa */
+  @media (max-width: 759px) {
+    input[placeholder*="Buscar producto" i],
+    input[placeholder*="Buscar" i],
+    .search-box,
+    #searchDrawer,
+    .search-drawer {
+      top: 13px !important;
+      right: 64px !important;
+      width: min(190px, calc(100vw - 185px)) !important;
+      height: 34px !important;
+      font-size: 12px !important;
+    }
+  }
+</style>
+
+
+
+
+
 </script>
