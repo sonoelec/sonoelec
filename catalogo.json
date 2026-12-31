@@ -2,7 +2,7 @@
   "waNumero": "593979917676",
   "fondoPorDefecto": "fondo_sonoelec.jpg",
   "urlDescarga": "https://drive.google.com/file/d/1K3vWSLTRz6Pf7QprOkhf9HHJ87kLG29f/view?usp=sharing",
-  "badgeBanner": "Envios a Todo el Ecuador",
+  "badgeBanner": "Envios a Todo el Ecuador\naudio y video",
   "badgeAnimar": true,
   "tituloBienvenida": "Bienvenidos a Sonoelec",
   "lineasBienvenida": [
@@ -24,7 +24,7 @@
     ],
     "modoCarrusel": "auto",
     "intervaloCarrusel": 3500,
-    "badge": "Envios a Todo el Ecuador",
+    "badge": "Envios a Todo el Ecuador\naudio y video",
     "badgeAnimar": true
   },
   "bannersSeccion": {
@@ -40,7 +40,7 @@
       ],
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500,
-      "badge": "Envios a Todo el Ecuador",
+      "badge": "Envios a Todo el Ecuador\naudio y video",
       "badgeAnimar": true
     },
     "Rastreo de Envíos": {
