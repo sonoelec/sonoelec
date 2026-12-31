@@ -2,6 +2,8 @@
   "waNumero": "593979917676",
   "fondoPorDefecto": "fondo_sonoelec.jpg",
   "urlDescarga": "https://drive.google.com/file/d/1K3vWSLTRz6Pf7QprOkhf9HHJ87kLG29f/view?usp=sharing",
+  "badgeBanner": "Componentes • Audio • Repuestos",
+  "badgeAnimar": true,
   "tituloBienvenida": "Bienvenidos a Sonoelec",
   "lineasBienvenida": [
     "Variedad en electrónica y",
@@ -21,7 +23,9 @@
       "https://raw.githubusercontent.com/sonoelec/sonoelec/8a651a586af16c8b2ce35c48e80aa7e80de2e64c/img/principal-fondo-4.png"
     ],
     "modoCarrusel": "auto",
-    "intervaloCarrusel": 3500
+    "intervaloCarrusel": 3500,
+    "badge": "Componentes • Audio • Repuestos",
+    "badgeAnimar": true
   },
   "bannersSeccion": {
     "Página principal": {
@@ -35,7 +39,9 @@
         "https://raw.githubusercontent.com/sonoelec/sonoelec/8a651a586af16c8b2ce35c48e80aa7e80de2e64c/img/principal-fondo-4.png"
       ],
       "modoCarrusel": "auto",
-      "intervaloCarrusel": 3500
+      "intervaloCarrusel": 3500,
+      "badge": "Componentes • Audio • Repuestos",
+      "badgeAnimar": true
     },
     "Rastreo de Envíos": {
       "texto": "Rastreo de Envíos",
