@@ -3,7 +3,7 @@
   "fondoPorDefecto": "fondo_sonoelec.jpg",
   "urlDescarga": "https://drive.google.com/file/d/1K3vWSLTRz6Pf7QprOkhf9HHJ87kLG29f/view?usp=sharing",
   "badgeBanner": "Envios a Todo el Ecuador\nComponentes • Audio • Repuestos\nInnovando • Tecnología",
-  "badgeAnimar": true,
+  "badgeAnimar": false,
   "tituloBienvenida": "Bienvenidos a Sonoelec",
   "lineasBienvenida": [
     "Variedad en electrónica y",
@@ -119,6 +119,16 @@
       "carrusel": [],
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500
+    },
+    "IGBT Y MOSFET": {
+      "texto": "IGBT Y MOSFET",
+      "imagen": "",
+      "visible": true,
+      "carrusel": [],
+      "modoCarrusel": "auto",
+      "intervaloCarrusel": 3500,
+      "badge": "",
+      "badgeAnimar": false
     }
   },
   "esloganesSeccion": {
@@ -192,6 +202,11 @@
         "Componentes originales DIP de 8 pines (serie 24Cxx, entre otras) para televisores, audio, placas y proyectos. Envíos a todo el Ecuador."
       ],
       "ref": ""
+    },
+    "IGBT Y MOSFET": {
+      "titulo": "IGBT Y MOSFET",
+      "lineas": [],
+      "ref": ""
     }
   },
   "secciones": [
@@ -241,6 +256,10 @@
     },
     {
       "nombre": "Memorias EEPROM",
+      "fondo": "fondo_sonoelec.jpg"
+    },
+    {
+      "nombre": "IGBT Y MOSFET",
       "fondo": "fondo_sonoelec.jpg"
     }
   ],
@@ -776,6 +795,13 @@
       "ref": "Ref: Memoria EEPROM serial I2C de 16 Kbit en encapsulado DIP de 8 pines (ST). Ideal para TV, audio, placas y proyectos. Caja 6 - Ref. 1.",
       "precio": "Consultar",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/8c97ca52fb087a104236bd262fd87e64d596d0b7/img/memoria-eeprpm-24C16dip-8.png"
+    },
+    {
+      "nombre": "MOSFET 2SK2876 (K2876-14) Canal N TO-220F",
+      "categoria": "IGBT Y MOSFET",
+      "ref": "Ref: 2SK2876-01MR · 500V 6A 30W · Ref 1 Caja 37",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/bf1f22af55437c8fb1d8251932b4f1d883a40c8b/img/mosfet-k2876-1.png"
     }
   ]
 }
