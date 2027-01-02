@@ -122,17 +122,7 @@
     },
     "IGBT Y MOSFET": {
       "texto": "IGBT Y MOSFET",
-      "imagen": "",
-      "visible": true,
-      "carrusel": [],
-      "modoCarrusel": "auto",
-      "intervaloCarrusel": 3500,
-      "badge": "",
-      "badgeAnimar": false
-    },
-    "Transistores": {
-      "texto": "Transistores",
-      "imagen": "",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/af65b18dc083fa64e65600a23c4374f40d740f47/img/igbt-mosfet-baner.png",
       "visible": true,
       "carrusel": [],
       "modoCarrusel": "auto",
@@ -217,11 +207,6 @@
       "titulo": "IGBT Y MOSFET",
       "lineas": [],
       "ref": ""
-    },
-    "Transistores": {
-      "titulo": "Transistores",
-      "lineas": [],
-      "ref": ""
     }
   },
   "secciones": [
@@ -275,10 +260,6 @@
     },
     {
       "nombre": "IGBT Y MOSFET",
-      "fondo": "fondo_sonoelec.jpg"
-    },
-    {
-      "nombre": "Transistores",
       "fondo": "fondo_sonoelec.jpg"
     }
   ],
