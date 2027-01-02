@@ -204,8 +204,13 @@
       "ref": ""
     },
     "IGBT Y MOSFET": {
-      "titulo": "IGBT Y MOSFET",
-      "lineas": [],
+      "titulo": "IGBT Y MOSFET de potencia",
+      "lineas": [
+        "Semiconductores IGBT y MOSFET de alta conmutación y potencia.",
+        "Ideales para fuentes conmutadas, inversores, audio y control.",
+        "Repuestos confiables para diagnóstico, armado y reparación.",
+        "Stock sujeto a consulta con envíos a todo el Ecuador por WhatsApp."
+      ],
       "ref": ""
     }
   },
