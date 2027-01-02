@@ -821,6 +821,13 @@
       "ref": "",
       "precio": "Consultar",
       "imagen": "https://github.com/sonoelec/sonoelec/blob/main/img/igbt-%20mosfet-smd-p%C3%A1gina-principal.png?raw=true"
+    },
+    {
+      "nombre": "MOSFET IRFZ44N Canal N TO-22",
+      "categoria": "IGBT, MOSFET y SMD",
+      "ref": "Ref: IRFZ44N (IR 720P 9G PS) | MOSFET de Potencia Canal N 55V 49A 94W Encapsulado TO-220 · Ideal para fuentes conmutadas, inversores, control PWM y etapas de potencia · Ref 1 Caja 44",
+      "precio": "Consultar",
+      "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/10dbf41ee2e4910da47f01a6fbc2c17f2424f4ad/img/mosfet-irfz-44n-1.png"
     }
   ]
 }
