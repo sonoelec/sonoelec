@@ -120,8 +120,8 @@
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500
     },
-    "IGBT Y MOSFET": {
-      "texto": "IGBT Y MOSFET",
+    "IGB,MOSFET y SMD": {
+      "texto": "IGBT,MOSFET y SMD",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/af65b18dc083fa64e65600a23c4374f40d740f47/img/igbt-mosfet-baner.png",
       "visible": true,
       "carrusel": [],
@@ -203,10 +203,10 @@
       ],
       "ref": ""
     },
-    "IGBT Y MOSFET": {
-      "titulo": "IGBT Y MOSFET de potencia",
+    "IGBT,MOSFET y SMD": {
+      "titulo": "IGBT,MOSFET y SMD de potencia",
       "lineas": [
-        "Semiconductores IGBT y MOSFET de alta conmutación y potencia.",
+        "Semiconductores IGBT,MOSFET y SMD de alta conmutación y potencia.",
         "Ideales para fuentes conmutadas, inversores, audio y control.",
         "Repuestos confiables para diagnóstico, armado y reparación.",
         "Stock sujeto a consulta con envíos a todo el Ecuador por WhatsApp."
