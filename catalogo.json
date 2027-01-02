@@ -120,7 +120,7 @@
       "modoCarrusel": "auto",
       "intervaloCarrusel": 3500
     },
-    "IGB,MOSFET y SMD": {
+    "IGBT,MOSFET y SMD": {
       "texto": "IGBT,MOSFET y SMD",
       "imagen": "https://raw.githubusercontent.com/sonoelec/sonoelec/af65b18dc083fa64e65600a23c4374f40d740f47/img/igbt-mosfet-baner.png",
       "visible": true,
